@@ -3,49 +3,396 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family Frame: turn a tablet into the family's picture frame</title>
-<meta name="description" content="Family Frame turns a spare tablet into a picture frame the whole family sends photos to. No accounts, no ads, and nobody else can see your pictures.">
+<title>Family Frame: turn a spare tablet into the family's picture frame</title>
+<meta name="description" content="Family Frame turns a spare tablet into a picture frame the whole family sends photos to from their own phones. No accounts, no ads, and nobody else can see your pictures.">
+<meta property="og:title" content="Family Frame: a spare tablet becomes the family's picture frame">
+<meta property="og:description" content="Stand a tablet on the shelf and the family sends photos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
+<meta property="og:image" content="https://sirloin0.github.io/family-frame-app/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon-96.png">
+<link rel="preload" href="atkinson.woff" as="font" type="font/woff" crossorigin>
 <style>
-  body { font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2A241E; background: #F8F3EA; margin: 0; }
-  main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 { font: 600 2.4rem/1.15 Georgia, "Times New Roman", serif; margin: 0 0 .5rem; }
-  h2 { font: 600 1.4rem/1.3 Georgia, "Times New Roman", serif; margin: 2.2rem 0 .3rem; }
-  .lead { font-size: 1.2rem; color: #4A4238; margin: 0 0 1.5rem; }
-  img { max-width: 100%; height: auto; border-radius: 1rem; display: block; }
-  .two { display: grid; grid-template-columns: 2.2fr 1fr; gap: 1rem; align-items: start; margin: 1.5rem 0; }
-  @media (max-width: 40rem) { .two { grid-template-columns: 1fr; } }
-  a { color: #B5502C; }
-  footer { margin-top: 3rem; color: #6B6257; font-size: .95rem; }
+@font-face { font-family: "Atkinson Next"; src: url("atkinson.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --wall: #DCE6D9;
+  --wall-light: #EDF2EA;
+  --paper: #FBFAF3;
+  --ink: #1B2C26;
+  --ink-soft: #4C5E56;
+  --evening: #1F3D34;
+  --evening-deep: #183029;
+  --wood: #A87445;
+  --wood-dark: #7C5230;
+  --lamp: #F2B632;
+  --face: "Atkinson Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.1875rem/1.55 var(--face); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--wood); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.dark :focus-visible { outline-color: var(--lamp); }
+
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.022em; margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.5rem); line-height: 1; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; margin-bottom: 1.1rem; }
+h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.012em; margin-bottom: .4rem; }
+p { margin: 0 0 1rem; }
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 37rem; }
+.soft { color: var(--ink-soft); }
+.band { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.015em; text-decoration: none; }
+.brand img { width: 2.3rem; height: 2.3rem; border-radius: 22%; }
+.bar nav { display: flex; gap: 1.6rem; font-size: 1.05rem; }
+.bar nav a { text-decoration: none; padding: .4rem 0; }
+.bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (max-width: 44rem) { .bar nav a.wide { display: none; } }
+
+.button { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; padding: .85rem 1.5rem; border-radius: 999px; }
+.button:hover { background: var(--evening); }
+
+/* ---------- the wall and the shelf ---------- */
+.room { background: var(--wall); overflow: hidden; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; padding-top: clamp(1.5rem, 5vw, 4rem); }
+.hero-words { padding-bottom: clamp(2rem, 5vw, 4.5rem); }
+.hero-words h1 { margin-bottom: 1.4rem; }
+.hero-words .lead { font-size: 1.35rem; line-height: 1.45; max-width: 30rem; margin-bottom: 1.8rem; }
+.hero-words .second { margin-left: 1.25rem; font-weight: 700; }
+.shelf { height: 1.5rem; background: linear-gradient(var(--wood) 0 38%, var(--wood-dark) 38% 100%); box-shadow: 0 1.6rem 2.2rem -0.6rem rgba(27, 44, 38, .38); position: relative; }
+.under { padding: 2.6rem 0 3.2rem; display: flex; justify-content: flex-end; }
+@media (max-width: 54rem) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-words { padding-bottom: 1rem; }
+  .under { justify-content: flex-start; }
+}
+
+/* a tablet, as the frame */
+.tablet { background: #15191A; padding: 3.2%; border-radius: 4.2% / 6.3%; box-shadow: 0 0 0 1px #2c3334 inset; }
+.tablet .screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-radius: 1.2% / 1.9%; }
+.tablet.shot .screen { aspect-ratio: 4 / 3; }
+.tablet .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .tablet { box-shadow: 0 0 0 1px #2c3334 inset, -1.2rem 0 2.5rem -1.4rem rgba(27, 44, 38, .5); }
+
+.show img { opacity: 0; }
+.show img.on { opacity: 1; z-index: 1; }
+.show.fade img { transition: opacity 1.3s ease; }
+.show.slide img { opacity: 1; transform: translateX(100%); }
+.show.slide img.on { transform: none; transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
+.show.slide img.off { transform: translateX(-100%); transition: transform .9s cubic-bezier(.3, .7, .2, 1); z-index: 1; }
+.caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 2.5rem 4% 3.2%; color: #fff; font-size: clamp(.9rem, 1.7vw, 1.2rem); font-weight: 500; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-size: 1rem; }
+.seg { display: inline-flex; background: rgba(27, 44, 38, .12); border-radius: 999px; padding: .2rem; }
+.seg button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: .45rem 1.05rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 44, 38, .25); }
+.plain { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 2px solid rgba(27, 44, 38, .35); border-radius: 999px; padding: .35rem 1rem; cursor: pointer; }
+
+/* ---------- three steps ---------- */
+.steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: 1.62fr 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); counter-reset: step; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; }
+.steps .pic { height: clamp(13rem, 25vw, 19.5rem); display: flex; align-items: flex-end; justify-content: center; margin-bottom: 1.4rem; background: var(--wall-light); border-radius: 1.25rem; padding: 1.5rem 1.5rem 0; overflow: hidden; }
+.steps .pic.whole { align-items: center; padding-bottom: 1.5rem; }
+.steps .pic .tablet { width: min(100%, 23rem); }
+.steps h3::before { content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .6rem; border-radius: 50%; background: var(--lamp); font-size: 1.1rem; vertical-align: .08em; }
+.phone { background: #15191A; padding: .45rem .45rem 0; border-radius: 1.9rem 1.9rem 0 0; width: min(100%, 13.5rem); align-self: flex-end; height: 100%; overflow: hidden; }
+.phone img { border-radius: 1.5rem 1.5rem 0 0; width: 100%; }
+@media (max-width: 54rem) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps li:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 34rem) { .steps { grid-template-columns: 1fr; } .steps .pic { height: 17rem; } }
+
+/* ---------- on the shelf ---------- */
+.shelfside { background: var(--wall-light); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 54rem) { .split, .split.flip { grid-template-columns: 1fr; } }
+.tabs { margin-bottom: 1rem; }
+.facts { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.facts li { padding: .7rem 0; border-top: 2px solid rgba(27, 44, 38, .12); }
+.facts li:last-child { border-bottom: 2px solid rgba(27, 44, 38, .12); }
+
+/* ---------- people ---------- */
+table.roles { width: 100%; border-collapse: collapse; margin-top: 1.75rem; font-size: 1.1rem; }
+.roles th, .roles td { padding: .75rem .5rem; border-bottom: 2px solid rgba(27, 44, 38, .12); text-align: center; }
+.roles th[scope="row"], .roles thead th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
+.roles thead th { font-weight: 800; vertical-align: bottom; line-height: 1.2; }
+.yes { display: inline-block; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--evening); vertical-align: middle; }
+.no { display: inline-block; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 2px solid rgba(27, 44, 38, .3); vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.people-pic { display: flex; justify-content: center; background: var(--wall); border-radius: 1.25rem; padding: 2.25rem 1.5rem 0; height: 30rem; overflow: hidden; }
+.people-pic .phone { width: min(100%, 17rem); }
+
+/* ---------- evening: privacy ---------- */
+.dark { background: var(--evening); color: #EEF3EC; }
+.dark .soft { color: #B9CBC0; }
+.dark a:hover { text-decoration-color: var(--lamp); }
+.promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; }
+.promises div { padding: 1.5rem 0; border-top: 2px solid rgba(238, 243, 236, .18); }
+.promises h3 { color: var(--lamp); }
+.promises p { margin: 0; }
+@media (max-width: 44rem) { .promises { grid-template-columns: 1fr; } }
+
+/* ---------- get it ---------- */
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.store { background: var(--wall-light); border-radius: 1.25rem; padding: 1.6rem 1.75rem; }
+.store p { margin: 0; }
+.soon { display: inline-block; margin-top: 1rem; font-weight: 700; background: var(--lamp); border-radius: 999px; padding: .3rem 1rem; }
+@media (max-width: 44rem) { .stores { grid-template-columns: 1fr; } }
+
+/* ---------- questions ---------- */
+.questions { padding-top: 0; }
+details { border-top: 2px solid rgba(27, 44, 38, .12); }
+details:last-of-type { border-bottom: 2px solid rgba(27, 44, 38, .12); }
+summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; padding: 1.1rem 2.5rem 1.1rem 0; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: .25rem; top: .8rem; font-size: 1.7rem; font-weight: 400; line-height: 1.2; }
+details[open] summary::after { content: "\2212"; }
+details p { max-width: 40rem; }
+
+footer { background: var(--evening-deep); color: #B9CBC0; padding: 2.5rem 0; font-size: 1.05rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+footer p { margin: 0; }
 </style>
 </head>
 <body>
-<main>
-<h1>Family Frame</h1>
-<p class="lead">Turn a spare tablet into a picture frame the whole family sends photos to.</p>
-<div class="two">
-  <img src="img/frame.jpg" alt="A tablet showing a photo full screen" width="1376" height="1032">
-  <img src="img/phone.jpg" alt="The phone app with the pictures sent to Grandma's frame" width="660" height="1434">
+
+<div class="room">
+  <header class="wrap bar">
+    <a class="brand" href="./"><img src="img/icon-96.png" alt="" width="96" height="96">Family Frame</a>
+    <nav aria-label="On this page">
+      <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#people">Who can send</a>
+      <a class="wide" href="#privacy">Privacy</a>
+      <a href="support.html">Help</a>
+      <a href="#get">Get it</a>
+    </nav>
+  </header>
+
+  <main id="top">
+  <div class="wrap hero">
+    <div class="hero-words">
+      <h1>A spare tablet becomes grandma's picture frame.</h1>
+      <p class="lead">Stand it on the shelf and plug it in. The family sends photos from their own phones, and she never has to touch it.</p>
+      <p><a class="button" href="#get">Get Family Frame</a><a class="second" href="#how">See how it works</a></p>
+    </div>
+    <div class="tablet">
+      <div class="screen show fade" id="show">
+        <img class="on" src="img/pic1.webp" alt="A frame showing a photo of a black puppy looking up" data-words="Biscuit's first day home" width="1280" height="800">
+        <img src="img/pic2.webp" alt="" data-words="Sunset behind the farm" width="1280" height="800" loading="lazy">
+        <img src="img/pic3.webp" alt="" data-words="We met this one on the beach walk" width="1280" height="800" loading="lazy">
+        <img src="img/pic4.webp" alt="" data-words="The lake this morning" width="1280" height="800" loading="lazy">
+        <img src="img/pic5.webp" alt="" data-words="First raspberries" width="1280" height="800" loading="lazy">
+        <img src="img/pic6.webp" alt="" data-words="Wish you were here" width="1280" height="800" loading="lazy">
+        <div class="caption" id="words">Biscuit's first day home</div>
+      </div>
+    </div>
+  </div>
+  <div class="shelf"></div>
+  <div class="wrap under">
+    <div class="try">
+      <span id="try-label">From one picture to the next, as on the frame:</span>
+      <span class="seg" role="group" aria-labelledby="try-label">
+        <button type="button" data-mode="fade" aria-pressed="true">Fade</button>
+        <button type="button" data-mode="slide" aria-pressed="false">Slide</button>
+        <button type="button" data-mode="none" aria-pressed="false">No effect</button>
+      </span>
+      <button type="button" class="plain" id="pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
 </div>
 
-<h2>How it works</h2>
-<p>Put the app on a tablet and choose "This tablet is the picture frame". Put it on your phone, point the
-camera at the code on the frame, and choose pictures. They appear on the frame. iPhone, iPad and Android work
-together in any mix.</p>
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">Set up in the time it takes to make tea</h2>
+    <p class="measure soft">The same app goes on the tablet and on the phones. It asks once what the device is for.</p>
+    <ol class="steps">
+      <li>
+        <div class="pic whole"><div class="tablet shot"><div class="screen"><img src="img/frame-welcome.webp" alt="The frame's first screen: a code, a square code and three short steps" width="1376" height="1032" loading="lazy"></div></div></div>
+        <h3>Stand the tablet up</h3>
+        <p>Install Family Frame, choose "This tablet is the picture frame" and plug it in. It shows a code and waits for its first pictures.</p>
+      </li>
+      <li>
+        <div class="pic"><div class="phone"><img src="img/phone-frames.webp" alt="The phone app listing Grandma's frame" width="660" height="1434" loading="lazy"></div></div>
+        <h3>Point your phone at it</h3>
+        <p>Install it on your phone, choose "I send pictures to a frame" and point the camera at the square code.</p>
+      </li>
+      <li>
+        <div class="pic"><div class="phone"><img src="img/phone-album.webp" alt="The phone app showing twelve pictures sent to Grandma's frame" width="660" height="1434" loading="lazy"></div></div>
+        <h3>Choose pictures</h3>
+        <p>They appear on the frame, with a few words under them if you like. That is the whole setup.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-<h2>Made for a grandparent's shelf</h2>
-<p>Once it is set up, the frame needs no touching. Family members send pictures from their own phones. A
-frame owner can also change how long each picture stays, the order, captions and who may send, from their
-phone or on the frame itself.</p>
+<section class="band shelfside" aria-labelledby="shelf-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="shelf-h">On the shelf, it looks after itself</h2>
+      <p>The frame shows the family's pictures one after another, all day. A new one can show up the moment it arrives.</p>
+      <p>When someone does touch the screen, a plain menu offers the pictures, the settings and the people. Left alone, it goes away again. Taking anything off asks first.</p>
+      <ul class="facts">
+        <li>How long each picture stays, from ten seconds to an hour</li>
+        <li>Shuffled, newest first or oldest first</li>
+        <li>Slow movement, captions, the time, dark at night</li>
+        <li>An old iPad or Android tablet is enough</li>
+      </ul>
+    </div>
+    <div>
+      <div class="seg tabs" role="group" aria-label="A screen of the frame's menu">
+        <button type="button" data-shot="settings" aria-pressed="true">Settings</button>
+        <button type="button" data-shot="pictures" aria-pressed="false">Pictures</button>
+        <button type="button" data-shot="people" aria-pressed="false">People</button>
+      </div>
+      <div class="tablet shot"><div class="screen"><img id="shot" src="img/frame-settings.webp" alt="The frame's Settings screen" width="1376" height="1032" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
 
-<h2>Your pictures stay yours</h2>
-<p>No accounts, no ads, no analytics. On the same Wi-Fi the pictures go straight from the phone to the frame.
-With optional remote updates they are locked on the phone so that only the frame can open them.
-<a href="privacy.html">Privacy policy</a>.</p>
+<section class="band" id="people" aria-labelledby="people-h">
+  <div class="wrap split flip">
+    <div>
+      <h2 id="people-h">Everyone sends from their own phone</h2>
+      <p class="measure">Each person gets a code of their own from the frame, and a role. Lose a phone or fall out with a cousin: take that one person off and only they are shut out.</p>
+      <table class="roles">
+        <thead>
+          <tr><th scope="col"><span class="sr">What they can do</span></th><th scope="col">Member</th><th scope="col">Frame owner</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Send pictures, with a few words</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Take back a picture they sent</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Take any picture off the frame</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Change the frame's settings</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Decide who may send</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+        </tbody>
+      </table>
+      <p class="soft" style="margin-top:1.25rem">A frame owner's phone offers what the frame's own screen does, so the one who set it up can look after it without asking grandma to press anything. One phone can send to several frames.</p>
+    </div>
+    <div class="people-pic"><div class="phone"><img src="img/phone-people.webp" alt="The People screen: this frame, Emma as frame owner, Sophie and Dan as members" width="660" height="1434" loading="lazy"></div></div>
+  </div>
+</section>
 
-<h2>Getting it</h2>
-<p>Coming soon to the App Store and Google Play.</p>
+<section class="band dark" id="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <h2 id="priv-h">Your pictures stay in the family</h2>
+    <p class="measure soft">A frame is full of grandchildren. Nobody else has any business seeing them, and that includes us.</p>
+    <div class="promises">
+      <div><h3>No accounts</h3><p>No sign-up, no email address, no password. A code from the frame is all a phone needs.</p></div>
+      <div><h3>No ads, no tracking</h3><p>The app has no advertising and no analytics in it, and it does not report what you do.</p></div>
+      <div><h3>Straight to the frame</h3><p>On the same Wi-Fi a picture goes from the phone to the frame and nowhere else.</p></div>
+      <div><h3>Less than the camera saved</h3><p>Details a camera hides in a photo, such as where it was taken, are left out before it is sent.</p></div>
+    </div>
+    <p style="margin-top:2rem"><a href="privacy.html">Read the privacy policy</a></p>
+  </div>
+</section>
 
-<footer><a href="support.html">Help</a> · <a href="privacy.html">Privacy policy</a> · Photos shown are from Unsplash.</footer>
+<section class="band" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 id="get-h">Pay once. Keep it.</h2>
+    <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhone, iPad and Android work together in any mix.</p>
+    <div class="stores">
+      <div class="store">
+        <h3>iPhone and iPad</h3>
+        <p class="soft">On the App Store as "Familyhome Photo Frame". iOS and iPadOS 15 or later, so an iPad Air 2 or iPad mini 4 can be the frame.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="store">
+        <h3>Android phones and tablets</h3>
+        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band questions" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 id="q-h">Questions people ask</h2>
+    <details>
+      <summary>Does the phone have to be in the same house?</summary>
+      <p>To send, the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is built and is being tried by invitation; when it opens it will be an optional extra, and pictures sent that way are locked on the phone so that only the frame can open them.</p>
+    </details>
+    <details>
+      <summary>Does grandma need to learn anything?</summary>
+      <p>No. Once the tablet is set up and plugged in it shows pictures and needs nothing. If she wants to, she can touch the screen and take a picture off or change how long each one stays; nothing is taken off without asking first.</p>
+    </details>
+    <details>
+      <summary>What kind of tablet do I need?</summary>
+      <p>Almost any: an iPad on iPadOS 15 or later, or an Android tablet on Android 5.0 or later. It needs Wi-Fi, a charger and something to lean on.</p>
+    </details>
+    <details>
+      <summary>How do I keep the tablet on its pictures?</summary>
+      <p>Leave it plugged in with Family Frame open. On an iPad, Guided Access (Settings, Accessibility) keeps it in the app. The <a href="support.html">help page</a> has the steps.</p>
+    </details>
+    <details>
+      <summary>If a picture is taken off the frame, what happens on the phones?</summary>
+      <p>It goes from the phone app of the person who sent it too, the next time that phone sees the frame. The photo in your own camera roll is never touched.</p>
+    </details>
+    <details>
+      <summary>Can one phone send to more than one frame?</summary>
+      <p>Yes: grandma's, your parents', your own. Each frame gives you its own code, and you can be an owner of one and a member of another.</p>
+    </details>
+    <details>
+      <summary>Does the frame need a second device?</summary>
+      <p>Yes. Pictures are sent to the frame from a phone or another tablet; they are not added on the frame itself.</p>
+    </details>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="support.html">Help</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>
+    </nav>
+    <p>Photos shown are from Unsplash. The people named are made up.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var show = document.getElementById('show'), words = document.getElementById('words');
+  var pics = show.querySelectorAll('img'), at = 0, paused = false, timer = null;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mode(m) {
+    show.className = 'screen show ' + m;
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
+  }
+  function next() {
+    var from = pics[at]; at = (at + 1) % pics.length; var to = pics[at];
+    pics.forEach(function (p) { p.classList.remove('off'); });
+    from.classList.remove('on'); from.classList.add('off'); to.classList.add('on');
+    words.textContent = to.dataset.words;
+  }
+  function run() { clearInterval(timer); if (!paused) timer = setInterval(next, 4500); }
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { mode(b.dataset.mode); next(); run(); });
+  });
+  var pause = document.getElementById('pause');
+  function setPaused(p) { paused = p; pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Play' : 'Pause'; run(); }
+  pause.addEventListener('click', function () { setPaused(!paused); });
+  if (still) { mode('none'); setPaused(true); } else { run(); }
+
+  var shot = document.getElementById('shot'), names = { settings: "The frame's Settings screen", pictures: "The frame's Pictures screen with twelve pictures", people: "The frame's People screen" };
+  document.querySelectorAll('[data-shot]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      shot.src = 'img/frame-' + b.dataset.shot + '.webp'; shot.alt = names[b.dataset.shot];
+      document.querySelectorAll('[data-shot]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
