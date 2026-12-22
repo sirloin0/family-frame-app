@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family Frame: turn a spare tablet into the family's picture frame</title>
-<meta name="description" content="Family Frame turns a spare tablet into a picture frame the whole family sends photos to from their own phones. No accounts, no ads, and nobody else can see your pictures.">
+<meta name="description" content="Family Frame turns a spare tablet into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads, and nobody else can see your pictures.">
 <meta property="og:title" content="Family Frame: a spare tablet becomes the family's picture frame">
-<meta property="og:description" content="Stand a tablet on the shelf and the family sends photos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
+<meta property="og:description" content="Stand a tablet on the shelf and the family sends photos and short videos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
 <meta property="og:image" content="https://sirloin0.github.io/family-frame-app/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon-96.png">
@@ -87,9 +87,27 @@ p { margin: 0 0 1rem; }
 .show.slide img { opacity: 1; transform: translateX(100%); }
 .show.slide img.on { transform: none; transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
 .show.slide img.off { transform: translateX(-100%); transition: transform .9s cubic-bezier(.3, .7, .2, 1); z-index: 1; }
+.show.zoom img { transform: scale(1.12); transition: opacity 1.4s ease, transform 1.5s ease; }
+.show.zoom img.on { transform: none; }
+.show.wipe img { opacity: 1; clip-path: inset(0 100% 0 0); }
+.show.wipe img.on { clip-path: inset(0); transition: clip-path 1.1s ease; }
+.show.wipe img.off { clip-path: inset(0); z-index: 0; }
+.show.iris img { opacity: 1; clip-path: circle(0% at 50% 50%); }
+.show.iris img.on { clip-path: circle(75% at 50% 50%); transition: clip-path 1.2s ease; }
+.show.iris img.off { clip-path: circle(75% at 50% 50%); z-index: 0; }
+/* what is drawn around each picture */
+.tablet .screen.mat, .tablet .screen.wood, .tablet .screen.card { background: #2A2622; }
+.screen.mat img, .screen.wood img { inset: 9% 15% auto; width: 70%; height: 72%; }
+.screen.mat img { box-shadow: 0 0 0 clamp(.5rem, 1.5vw, 1.1rem) #F6F1E7, 0 .9rem 1.6rem .4rem rgba(0, 0, 0, .55); }
+.screen.wood img { box-shadow: 0 0 0 clamp(.3rem, .9vw, .65rem) #F6F1E7, 0 0 0 clamp(.7rem, 2vw, 1.5rem) #8A5A33, 0 0 0 clamp(.8rem, 2.2vw, 1.65rem) #5E3B1F, 0 1rem 1.8rem .9rem rgba(0, 0, 0, .55); }
+.screen.card img { inset: 9% 22% 21%; width: 56%; height: 70%; rotate: -2deg; box-shadow: 0 0 0 clamp(.4rem, 1.2vw, .9rem) #F8F5EE, 0 clamp(1.4rem, 4vw, 3rem) 0 clamp(.4rem, 1.2vw, .9rem) #F8F5EE, 0 1.4rem 2rem 1rem rgba(0, 0, 0, .5); }
+.screen.card .caption { background: none; color: #2A2622; text-align: center; bottom: 7.5%; padding: 0 24%; rotate: -2deg; font-weight: 600; }
+.screen.mat .caption, .screen.wood .caption { background: none; padding-bottom: 2%; font-size: clamp(.8rem, 1.4vw, 1rem); }
 .caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 2.5rem 4% 3.2%; color: #fff; font-size: clamp(.9rem, 1.7vw, 1.2rem); font-weight: 500; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
 
-.try { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-size: 1rem; }
+.try { display: grid; gap: .7rem; font-size: 1rem; }
+.try .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.seg { flex-wrap: wrap; }
 .seg { display: inline-flex; background: rgba(27, 44, 38, .12); border-radius: 999px; padding: .2rem; }
 .seg button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: .45rem 1.05rem; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 44, 38, .25); }
@@ -182,7 +200,7 @@ footer p { margin: 0; }
   <div class="wrap hero">
     <div class="hero-words">
       <h1>A spare tablet becomes grandma's picture frame.</h1>
-      <p class="lead">Stand it on the shelf and plug it in. The family sends photos from their own phones, and she never has to touch it.</p>
+      <p class="lead">Stand it on the shelf and plug it in. The family sends photos and short videos from their own phones, and she never has to touch it.</p>
       <p><a class="button" href="#get">Get Family Frame</a><a class="second" href="#how">See how it works</a></p>
     </div>
     <div class="tablet">
@@ -200,13 +218,27 @@ footer p { margin: 0; }
   <div class="shelf"></div>
   <div class="wrap under">
     <div class="try">
-      <span id="try-label">From one picture to the next, as on the frame:</span>
-      <span class="seg" role="group" aria-labelledby="try-label">
-        <button type="button" data-mode="fade" aria-pressed="true">Fade</button>
-        <button type="button" data-mode="slide" aria-pressed="false">Slide</button>
-        <button type="button" data-mode="none" aria-pressed="false">No effect</button>
-      </span>
-      <button type="button" class="plain" id="pause" aria-pressed="false">Pause</button>
+      <div class="row">
+        <span id="try-label">From one picture to the next, as on the frame:</span>
+        <span class="seg" role="group" aria-labelledby="try-label">
+          <button type="button" data-mode="fade" aria-pressed="true">Fade</button>
+          <button type="button" data-mode="slide" aria-pressed="false">Slide</button>
+          <button type="button" data-mode="zoom" aria-pressed="false">Zoom</button>
+          <button type="button" data-mode="wipe" aria-pressed="false">Wipe</button>
+          <button type="button" data-mode="iris" aria-pressed="false">Open from the middle</button>
+          <button type="button" data-mode="none" aria-pressed="false">No effect</button>
+        </span>
+      </div>
+      <div class="row">
+        <span id="look-label">Around each picture:</span>
+        <span class="seg" role="group" aria-labelledby="look-label">
+          <button type="button" data-look="" aria-pressed="true">Nothing</button>
+          <button type="button" data-look="mat" aria-pressed="false">White mount</button>
+          <button type="button" data-look="wood" aria-pressed="false">Wooden frame</button>
+          <button type="button" data-look="card" aria-pressed="false">Instant photo</button>
+        </span>
+        <button type="button" class="plain" id="pause" aria-pressed="false">Pause</button>
+      </div>
     </div>
   </div>
 </div>
@@ -228,8 +260,8 @@ footer p { margin: 0; }
       </li>
       <li>
         <div class="pic"><div class="phone"><img src="img/phone-album.webp" alt="The phone app showing twelve pictures sent to Grandma's frame" width="660" height="1434" loading="lazy"></div></div>
-        <h3>Choose pictures</h3>
-        <p>They appear on the frame, with a few words under them if you like. That is the whole setup.</p>
+        <h3>Choose pictures or videos</h3>
+        <p>They appear on the frame, with a title or a note under them if you like. That is the whole setup.</p>
       </li>
     </ol>
   </div>
@@ -239,12 +271,17 @@ footer p { margin: 0; }
   <div class="wrap split">
     <div>
       <h2 id="shelf-h">On the shelf, it looks after itself</h2>
-      <p>The frame shows the family's pictures one after another, all day. A new one can show up the moment it arrives.</p>
+      <p>The frame shows the family's pictures and short videos one after another, all day. A new one can show up the moment it arrives. A video plays without sound until someone at the frame touches "Sound on".</p>
       <p>When someone does touch the screen, a plain menu offers the pictures, the settings and the people. Left alone, it goes away again. Taking anything off asks first.</p>
       <ul class="facts">
         <li>How long each picture stays, from ten seconds to an hour</li>
         <li>Shuffled, newest first or oldest first</li>
-        <li>Slow movement, captions, the time, dark at night</li>
+        <li>Seven ways from one picture to the next, or a different one each time</li>
+        <li>A slow drift or a slow zoom while a picture shows, or perfectly still</li>
+        <li>A white mount, a wooden or black frame, or an instant-photo card around each picture</li>
+        <li>One, two or three pictures on the screen at once</li>
+        <li>Videos shown or left out; titles and notes, the time, dark at night</li>
+        <li>Swipe to see the next picture now, or the one that just went by</li>
         <li>An old iPad or Android tablet is enough</li>
       </ul>
     </div>
@@ -269,9 +306,9 @@ footer p { margin: 0; }
           <tr><th scope="col"><span class="sr">What they can do</span></th><th scope="col">Member</th><th scope="col">Frame owner</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Send pictures, with a few words</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
-          <tr><th scope="row">Take back a picture they sent</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
-          <tr><th scope="row">Take any picture off the frame</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Send pictures and videos, with a title or note</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Change the words on what they sent, or take it back</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Change the words on any picture, or take it off</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Change the frame's settings</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Decide who may send</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
         </tbody>
@@ -290,7 +327,7 @@ footer p { margin: 0; }
       <div><h3>No accounts</h3><p>No sign-up, no email address, no password. A code from the frame is all a phone needs.</p></div>
       <div><h3>No ads, no tracking</h3><p>The app has no advertising and no analytics in it, and it does not report what you do.</p></div>
       <div><h3>Straight to the frame</h3><p>On the same Wi-Fi a picture goes from the phone to the frame and nowhere else.</p></div>
-      <div><h3>Less than the camera saved</h3><p>Details a camera hides in a photo, such as where it was taken, are left out before it is sent.</p></div>
+      <div><h3>Less than the camera saved</h3><p>Details a camera hides in a photo or a video, such as where it was taken, are left out before it is sent.</p></div>
     </div>
     <p style="margin-top:2rem"><a href="privacy.html">Read the privacy policy</a></p>
   </div>
@@ -300,6 +337,7 @@ footer p { margin: 0; }
   <div class="wrap">
     <h2 id="get-h">Pay once. Keep it.</h2>
     <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhone, iPad and Android work together in any mix.</p>
+    <p class="measure soft">Sending from anywhere else is an optional extra, called remote updates: a subscription planned at US$1 a month or US$10 a year, and one subscription covers all of a family's frames, up to ten.</p>
     <div class="stores">
       <div class="store">
         <h3>iPhone and iPad</h3>
@@ -320,7 +358,19 @@ footer p { margin: 0; }
     <h2 id="q-h">Questions people ask</h2>
     <details>
       <summary>Does the phone have to be in the same house?</summary>
-      <p>To send, the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is built and is being tried by invitation; when it opens it will be an optional extra, and pictures sent that way are locked on the phone so that only the frame can open them.</p>
+      <p>Without anything extra, yes: the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is the optional extra, remote updates. It is being tried by invitation now; when it opens it is a subscription bought in the app, planned at US$1 a month or US$10 a year, and one subscription covers all of a family's frames, up to ten. Pictures sent that way are locked on the phone so that only the frame can open them.</p>
+    </details>
+    <details>
+      <summary>Can I send videos?</summary>
+      <p>Yes, up to a minute each (of a longer one, the first minute). The phone makes the video smaller before it goes, which takes about as long as the video runs. On the frame a video takes its turn like a picture and plays once without sound; a button on the screen turns the sound on for that one video. "Show videos" in the frame's settings leaves them out altogether.</p>
+    </details>
+    <details>
+      <summary>Can I put a few words with a picture, and change them later?</summary>
+      <p>Yes. Open a picture you sent in your app and choose "Title or note". A frame owner can change the words on any picture, from their phone or on the frame. "Show captions" in the frame's settings decides whether the frame shows them.</p>
+    </details>
+    <details>
+      <summary>A picture went by too fast. Can I get it back?</summary>
+      <p>Swipe the frame's screen to the right for the one before, and to the left for the next one now.</p>
     </details>
     <details>
       <summary>Does grandma need to learn anything?</summary>
@@ -336,7 +386,7 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary>If a picture is taken off the frame, what happens on the phones?</summary>
-      <p>It goes from the phone app of the person who sent it too, the next time that phone sees the frame. The photo in your own camera roll is never touched.</p>
+      <p>It goes from the phone app of the person who sent it too, the next time that phone sees the frame. The photo or video in your own camera roll is never touched.</p>
     </details>
     <details>
       <summary>Can one phone send to more than one frame?</summary>
@@ -364,10 +414,12 @@ footer p { margin: 0; }
 <script>
 (function () {
   var show = document.getElementById('show'), words = document.getElementById('words');
-  var pics = show.querySelectorAll('img'), at = 0, paused = false, timer = null;
+  var pics = show.querySelectorAll('img'), at = 0, paused = false, timer = null, how = 'fade';
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var look = '';
   function mode(m) {
-    show.className = 'screen show ' + m;
+    how = m;
+    show.className = 'screen show ' + m + (look ? ' ' + look : '');
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
   }
   function next() {
@@ -379,6 +431,12 @@ footer p { margin: 0; }
   function run() { clearInterval(timer); if (!paused) timer = setInterval(next, 4500); }
   document.querySelectorAll('[data-mode]').forEach(function (b) {
     b.addEventListener('click', function () { mode(b.dataset.mode); next(); run(); });
+  });
+  document.querySelectorAll('[data-look]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      look = b.dataset.look; mode(how);
+      document.querySelectorAll('[data-look]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
   });
   var pause = document.getElementById('pause');
   function setPaused(p) { paused = p; pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Play' : 'Pause'; run(); }
