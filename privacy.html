@@ -22,7 +22,7 @@
 <p><a class="home" href="./"><img src="img/icon-96.png" alt="" width="96" height="96">Family Frame</a></p>
 <h1>Family Frame: privacy policy</h1>
 <p class="date">In force from 2026-12-22. The developer is Nicholas Durkee. The app is called "Family Frame"; in the stores it is listed as
-"Familyhome Photo Frame". This policy covers the app for iPhone and iPad
+"Familyhome Photo Frame"<!--play--> (App Store and Google Play)<!--/play-->. This policy covers the app for iPhone and iPad
 (bundle ID com.familyhome.frame) and for Android (package com.familyhome.frame).</p>
 
 <p class="short"><strong>The short version:</strong> your pictures and videos go from your phone to your
@@ -68,18 +68,25 @@ States). What the relay holds:</p>
 
 <h2>Buying remote updates</h2>
 <p>Remote updates are a subscription bought in the app from the store on your device: Apple's App Store on
-an iPhone or iPad. The purchase is made with the
+an iPhone or iPad<!--play-->, Google Play on an Android device<!--/play-->. The purchase is made with the
 store, not with the developer: the developer never sees your name, your store account, your address or how
 you paid.</p>
 <p>To know that a frame's subscription is good, the app hands the frame a proof of the purchase (the store's
 number for the subscription and a random number the app made when you bought it), and the frame shows it to
 the relay. The relay asks the store whether that subscription is running, and asks again about once a day
-and when it is due to renew. It keeps the store's number for the subscription, a scrambled form of the random number that cannot be
+and when it is due to renew. It keeps the store's number for the subscription<!--play--> (for Google Play,
+the purchase token Google gives the app)<!--/play-->, a scrambled form of the random number that cannot be
 turned back, which plan it is, until when it runs and when the store was last asked, beside the random
 numbers of the frames it covers. It cannot tell from these who you are, and it uses them only to let those
 frames in.</p>
-
-
+<!--play--><p>For a subscription bought on Google Play, the proof is the purchase token Google gives the
+app and a random number the app made at the purchase. The relay keeps the purchase token, because Google can
+only be asked about a subscription by it, and asks Google (the Google Play Developer API) whether the
+subscription is running. The token is kept while the subscription runs and for 90 days after it has ended,
+then removed with the rest of the record.</p><!--/play-->
+<!--play--><p>On Android the purchase screen is Google's own (Google Play Billing). Like every app that sells
+through Google Play, that part of the app talks to Google and reports its own use to Google, under Google's
+privacy policy. It is in the app only for the purchase.</p><!--/play-->
 <p>When a subscription ends, or is refunded, the relay stops carrying pictures for its frames. Sending on the
 frame's own Wi-Fi goes on working as before, and everything already on the frame stays there.</p>
 
@@ -121,7 +128,8 @@ frame" removes its pictures, people and keys.</p>
 
 <h2>What the app can use on the device</h2>
 <ul>
-    <li><strong>Pictures and videos you choose.</strong> The app sees only the ones you pick, not your whole library.</li>
+    <li><strong>Pictures and videos you choose.</strong> The app sees only the ones you pick<!--play--> (or, on
+  Android, share to it)<!--/play-->, not your whole library.</li>
   <li><strong>Camera.</strong> Only to read the square code on a frame's screen. Nothing is photographed or kept.</li>
   <li><strong>Local network.</strong> To find the frame on your Wi-Fi and send to it.</li>
     <li><strong>Internet.</strong> Only to the relay described above (to send from away, to look for a frame
