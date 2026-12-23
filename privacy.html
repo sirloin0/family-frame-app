@@ -21,21 +21,22 @@
 <main>
 <p><a class="home" href="./"><img src="img/icon-96.png" alt="" width="96" height="96">Family Frame</a></p>
 <h1>Family Frame: privacy policy</h1>
-<p class="date">In force from 2026-12-22. Applies to the app "Family Frame" for Android (package
-com.familyhome.frame) and for iPhone and iPad (bundle ID com.familyhome.frame, listed on the App Store as
-"Familyhome Photo Frame").</p>
+<p class="date">In force from 2026-12-22. The developer is Nicholas Durkee. The app is called "Family Frame"; in the stores it is listed as
+"Familyhome Photo Frame". This policy covers the app for iPhone and iPad
+(bundle ID com.familyhome.frame) and for Android (package com.familyhome.frame).</p>
 
-<p class="short"><strong>The short version:</strong> your pictures and videos go from your phone to your frame and to
-nobody else. There are no accounts, no ads, no analytics, and nothing in the app that reports to any other
-company. The
-developer cannot see your pictures, your captions, your names or your settings, on your Wi-Fi or through the
-optional remote-updates service.</p>
+<p class="short"><strong>The short version:</strong> your pictures and videos go from your phone to your
+frame, and nobody else can open them. There are no accounts, no ads and no analytics. The developer cannot
+see your pictures, your captions, your names or your settings, on your Wi-Fi or through the optional
+remote-updates service. The only other companies involved are the store you buy from, when you buy, and
+Cloudflare, which runs the relay for remote updates.</p>
 
 <h2>What the app does with your pictures and videos</h2>
 <p>A phone with the app sends pictures to a tablet that runs the app as a picture frame. Before a picture
 leaves the phone the app makes a new copy of it without the details a camera writes into the file (where it
-was taken, the phone's model). Only the day it was taken is kept, so the frame can show pictures in order.
-The picture, its caption and that date are then locked with a key that only the frame has.</p>
+was taken, the phone's model). Of those details only the date and time the picture was taken is kept. The
+picture, its caption and that date are then locked with a key that is made from your own code for that frame,
+so that the frame can open them and nothing in between can.</p>
 <p>A video is treated the same way. The app makes a new, smaller copy of it (at most its first minute)
 without what the camera wrote into the file about the recording, such as the place and the phone's model, and
 sends that copy, with a still picture from it, locked in the same way. Its sound is part of the video; the app
@@ -46,61 +47,127 @@ itself never uses the microphone.</p>
 goes to the developer or to any service, and no account is needed.</p>
 
 <h2>Remote updates (optional)</h2>
-<p>If a frame's owner turns on remote updates, pictures and videos can also reach the frame from somewhere else. They
-then pass through a relay service the developer runs on Cloudflare (Cloudflare, Inc., United States). What
-the relay holds:</p>
+<p>If a frame's owner turns on remote updates, pictures and videos can also reach the frame from somewhere
+else. They then pass through a relay service the developer runs on Cloudflare (Cloudflare, Inc., United
+States). What the relay holds:</p>
 <ul>
-  <li><strong>Locked pictures and videos waiting for the frame</strong>, small locked previews of the frame's pictures,
-  and the frame's locked list, settings and people. They are locked on the phone or the frame. The relay and
-  the developer do not have the keys and cannot open them.</li>
-  <li><strong>A random number for the frame and one for each person let onto it</strong>, with a checking key
-  and the person's role (owner or member). These are made from the codes the frame hands out. They are not
-  names, email addresses or phone numbers, and the relay cannot turn them back into the codes.</li>
-  <li><strong>Sizes and times</strong>: how much is stored for the frame, when it was registered, when it last
-  asked, and until when remote updates are paid.</li>
+  <li><strong>Locked pictures and videos waiting for the frame,</strong> small locked previews of the frame's
+  pictures, and the frame's locked list, settings and people. They are locked on the phone or the frame. The
+  relay and the developer do not have the keys and cannot open them.</li>
+    <li><strong>A random number for the frame and one for each person let onto it,</strong> with a checking key
+  and the person's role (owner or member). They are made from the frame's own random key and from each
+  person's code. They are not names, email addresses or phone numbers, and the relay cannot turn them back
+  into the codes.</li>
+    <li><strong>Sizes and times:</strong> how much is stored for the frame, how many pictures are waiting, when
+  it was registered, the day it last asked, and until when remote updates are paid.</li>
+  <li><strong>A locked report from the frame about itself</strong> (the app's version, battery, free space,
+  the size of its screen), which its owners' phones show them, and for each person a locked card that tells
+  their phone which frame the code belongs to. The relay cannot open these either.</li>
+  <li><strong>A record of the subscription</strong> (described next).</li>
 </ul>
-<p><strong>If remote updates are bought in the app</strong> (a subscription through Apple's App Store), the
-purchase is made with Apple, not with the developer: the developer never sees your name, your Apple ID or how
-you paid. To know that a frame's subscription is good, the relay asks Apple about the purchase and keeps
-Apple's number for the subscription, which product it is and until when it runs, beside the random numbers of
-the frames it covers. It cannot tell from these who you are.</p>
-<p>A waiting picture is removed from the relay when the frame has fetched it, and after 30 days if no frame
-ever fetches it. The relay keeps no log of who connected. Like any website, Cloudflare's network sees the
-internet address a request comes from while it carries it; the developer's service does not store it.</p>
+
+<h2>Buying remote updates</h2>
+<p>Remote updates are a subscription bought in the app from the store on your device: Apple's App Store on
+an iPhone or iPad. The purchase is made with the
+store, not with the developer: the developer never sees your name, your store account, your address or how
+you paid.</p>
+<p>To know that a frame's subscription is good, the app hands the frame a proof of the purchase (the store's
+number for the subscription and a random number the app made when you bought it), and the frame shows it to
+the relay. The relay asks the store whether that subscription is running, and asks again about once a day
+and when it is due to renew. It keeps the store's number for the subscription, a scrambled form of the random number that cannot be
+turned back, which plan it is, until when it runs and when the store was last asked, beside the random
+numbers of the frames it covers. It cannot tell from these who you are, and it uses them only to let those
+frames in.</p>
+
+<p>When a subscription ends, or is refunded, the relay stops carrying pictures for its frames. Sending on the
+frame's own Wi-Fi goes on working as before, and everything already on the frame stays there.</p>
+
+<h2>Reports and blocks</h2>
+<p>"Report" in the app writes an email from your own email to the developer. It carries the frame's number,
+the reported person's random ID, the reason you chose, the date and whatever you add; no picture. The
+developer keeps such emails as long as the matter needs. If a frame or a sender is blocked for breaking the
+terms, the relay keeps that frame's or person's random number on a list of the blocked, with the day and the
+reason, until the block is lifted.</p>
+
+<h2>How long the relay keeps things</h2>
+<ul>
+  <li><strong>A picture or video on its way</strong> is removed as soon as the frame has taken it in, usually
+  within a few minutes. One that no frame fetches, or that the frame has no room for, is removed after 30
+  days.</li>
+  <li><strong>The small preview of a picture</strong> is kept for as long as the picture is on the frame, and
+  removed when the picture is taken off.</li>
+  <li><strong>Everything of a frame</strong> (its locked list, settings, people and previews, the random
+  numbers) is removed when the frame chooses "Stop being a frame", when remote updates are turned off for
+  it, or when an owner deletes it from the service (see "Removing what the relay holds"). Left alone, it is
+  removed by itself once the frame has not been let in for 180 days: so also about 180 days after its
+  subscription ended.</li>
+  <li><strong>The record of a subscription</strong> is kept while the subscription runs and for 90 days
+  after it has ended, then removed.</li>
+</ul>
+<p>The relay keeps no log of who connected, and stores no internet address. Like any website, Cloudflare's
+network sees the internet address a request comes from while it carries it.</p>
 
 <h2>What stays on your devices</h2>
 <ul>
   <li><strong>On the frame:</strong> the pictures, captions, settings and the list of people let onto it.</li>
-  <li><strong>On a phone:</strong> its codes for the frames it was added to, kept in the device's secure
-  storage, and its own copies of the pictures it sent (and of a still from each video), with the words it gave
-  them, so that it can show you what you sent.</li>
+    <li><strong>On a phone:</strong> its keys for the frames it was added to, kept in the app's private storage
+  (on an iPhone or iPad, the system keychain), and its own copies of the pictures it sent (and of a still from
+  each video), with the words it gave them, so that it can show you what you sent.</li>
 </ul>
-<p>Removing the app removes them. On the frame, "Stop being a frame" removes its pictures, people and keys.</p>
+<p>Removing the app removes them. On an iPhone or iPad the keys themselves stay in the system keychain,
+where no other app can read them, and are erased when the app is next installed. On the frame, "Stop being a
+frame" removes its pictures, people and keys.</p>
 
 <h2>What the app can use on the device</h2>
 <ul>
-  <li><strong>Pictures and videos you choose.</strong> The app sees only the ones you pick or share to it, not
-  your whole library.</li>
+    <li><strong>Pictures and videos you choose.</strong> The app sees only the ones you pick, not your whole library.</li>
   <li><strong>Camera.</strong> Only to read the square code on a frame's screen. Nothing is photographed or kept.</li>
   <li><strong>Local network.</strong> To find the frame on your Wi-Fi and send to it.</li>
-  <li><strong>Internet.</strong> Only for remote updates, and only to the relay described above (and to the
-  store, when a subscription is bought).</li>
+    <li><strong>Internet.</strong> Only to the relay described above (to send from away, to look for a frame
+  that is not on your Wi-Fi, and, on an owner's phone, to ask once a day whether the service has a notice) and
+  to the store, when a subscription is bought or checked. The links to this policy and to the terms open in
+  your browser.</li>
 </ul>
 
 <h2>What the app does not do</h2>
 <p>No advertising, no tracking, no analytics, no crash reporting to the developer, no accounts, no location,
-no contacts, no microphone. Nothing is sold or shared with anyone.</p>
+no contacts, no microphone. Nothing is sold. Remote updates use only Cloudflare, which runs the relay, and
+the store you bought from, to check the subscription.</p>
 
 <h2>Children</h2>
-<p>The app is not directed at children and collects no personal information from anyone.</p>
+<p>The app is not directed at children. What the optional relay service holds is described above.</p>
 
 <h2>Removing what the relay holds</h2>
-<p>Turn remote updates off on the frame, or stop being a frame, and nothing more is sent. To have what the
-relay still holds for a frame removed, write to the address below from the frame's owner.</p>
+<p>A picture you sent can be taken back in the app (touch it, then "Remove from the frame"); a frame's owner
+can take any picture off. That removes it from the frame and its preview from the relay.</p>
+<p>To remove everything the relay holds for a frame, turn remote updates off in the frame's settings, on the
+frame or on an owner's phone. The tablet then tells the relay to delete it, within a few minutes if it is
+switched on and online, and keeps trying if it is not. "Stop being a frame" on the tablet does the same if
+the tablet is online at that moment.</p>
+<p>If the tablet is lost or broken, an owner opens the frame's settings on their phone and chooses "Delete
+this frame from the remote updates service". The relay deletes it at once.</p>
+<p>If no owner's phone is left either, write to the address below and give the frame's number: it is shown
+in the frame's settings ("This frame's number at the remote updates service"). The relay cannot read a
+frame's name, so the number is how its record is found, and the developer will ask you something to make
+sure the request comes from the frame's family. Without a request, what is left is removed by itself after
+180 days.</p>
+<p>Cancelling the subscription itself is done with the store ("Manage subscription" in the app opens it).</p>
+
+<h2>Your rights, and where data is processed</h2>
+<p>The little the relay holds is described above; it holds no name or contact detail of yours, and what it
+does hold of your pictures and words it cannot read. You can see and correct what a frame holds in the app,
+on the frame or as its owner, and remove it as described above. You may also ask the developer, at the address
+below, what is held for a frame, to have it corrected or to have it removed; give the frame number so that the
+record can be found. If you believe your data is handled wrongly you may complain to the data protection
+authority of your country.</p>
+<p>The relay's storage is in Cloudflare's data centres in the United States, and requests to it are carried
+by Cloudflare's network, which has locations around the world. The stores process purchases under their own
+privacy policies.</p>
 
 <h2>Changes and contact</h2>
-<p>If this policy changes, the new one is published here with its date. Questions:
-<a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>.</p>
+<p>If this policy changes, the new one is published here with its date. Questions: Nicholas Durkee,
+<a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>. See also the <a href="terms.html">terms of use</a> and
+<a href="support.html">help</a>.</p>
 </main>
 </body>
 </html>
