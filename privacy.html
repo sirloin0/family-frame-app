@@ -38,6 +38,10 @@ leaves the phone the app makes a new copy of it without the details a camera wri
 was taken, the phone's model). Of those details only the date and time the picture was taken is kept. The
 picture, its caption and that date are then locked with a key that is made from your own code for that frame,
 so that the frame can open them and nothing in between can.</p>
+<p>With that copy the phone also sends the picture in its full size, so that an owner of the frame can save
+it later. It is cleaned in the same way first: the place and the phone's model are taken out, and only the
+date and which way up the picture is are kept. It is locked like the copy, and the frame keeps it only while
+it has room.</p>
 <p>A video is treated the same way. The app makes a new, smaller copy of it (at most its first minute)
 without what the camera wrote into the file about the recording, such as the place and the phone's model, and
 sends that copy, with a still picture from it, locked in the same way. Its sound is part of the video; the app
@@ -47,13 +51,22 @@ itself never uses the microphone.</p>
 <p>When the phone and the frame are on the same Wi-Fi, pictures go straight from one to the other. Nothing
 goes to the developer or to any service, and no account is needed.</p>
 
+<h2>Using a code from somewhere else</h2>
+<p>So that a code can be entered on a phone that is not on the frame's Wi-Fi, a frame that is showing someone
+a code tells the relay service (described next) the random numbers of the people let onto it, with a locked
+card for each that tells their phone which frame the code belongs to. No picture, caption, name or setting
+goes with it, and the relay cannot open the cards. The frame does this while it shows a code and for a week
+after, and then has the relay delete it. Sending pictures from somewhere else still needs remote updates.</p>
+
 <h2>Remote updates (optional)</h2>
 <p>If a frame's owner turns on remote updates, pictures and videos can also reach the frame from somewhere
 else. They then pass through a relay service the developer runs on Cloudflare (Cloudflare, Inc., United
 States). What the relay holds:</p>
 <ul>
   <li><strong>Locked pictures and videos waiting for the frame,</strong> small locked previews of the frame's
-  pictures, and the frame's locked list, settings and people. They are locked on the phone or the frame. The
+  pictures, and the frame's locked list, settings and people. When an owner who is somewhere else saves a
+  picture in its full size, the frame hands the relay that one locked picture; it is deleted when the owner's
+  phone has fetched it, or after a day. All of these are locked on the phone or the frame. The
   relay and the developer do not have the keys and cannot open them.</li>
     <li><strong>A random number for the frame and one for each person let onto it,</strong> with a checking key
   and the person's role (owner or member). They are made from the frame's own random key and from each
