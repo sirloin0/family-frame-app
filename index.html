@@ -11,75 +11,89 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon-96.png">
 <link rel="preload" href="atkinson.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face { font-family: "Atkinson Next"; src: url("atkinson.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fraunces.woff") format("woff"); font-weight: 300 600; font-display: swap; }
 
+/* A framer's shop: a dark painted wall with one lit picture, walnut, brass, and mount-board white for reading. */
 :root {
-  --wall: #DCE6D9;
-  --wall-light: #EDF2EA;
-  --paper: #FBFAF3;
-  --ink: #1B2C26;
-  --ink-soft: #4C5E56;
-  --evening: #1F3D34;
-  --evening-deep: #183029;
-  --wood: #A87445;
-  --wood-dark: #7C5230;
-  --lamp: #F2B632;
+  --wall: #1C2A2C;
+  --wall-deep: #131E20;
+  --mount: #F0F0EA;
+  --mount-shade: #E5E6DE;
+  --ink: #131A1B;
+  --ink-soft: #55605E;
+  --walnut: #6E472A;
+  --walnut-dark: #452A17;
+  --brass: #C9A868;
+  --on-wall: #ECEEE8;
+  --on-wall-soft: #A7B3AF;
+  --rule: rgba(19, 26, 27, .14);
   --face: "Atkinson Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.1875rem/1.55 var(--face); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--mount); color: var(--ink); font: 400 1.1875rem/1.6 var(--face); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--wood); }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--brass); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-.dark :focus-visible { outline-color: var(--lamp); }
+.room :focus-visible, .dark :focus-visible, footer :focus-visible { outline-color: var(--brass); }
 
-h1, h2, h3 { font-weight: 800; letter-spacing: -0.022em; margin: 0; }
-h1 { font-size: clamp(2.6rem, 5.4vw, 4.5rem); line-height: 1; }
-h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; margin-bottom: 1.1rem; }
-h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.012em; margin-bottom: .4rem; }
+h1, h2, h3 { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 380; font-optical-sizing: auto; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.9rem, 5.6vw, 4.9rem); line-height: 1.02; }
+h2 { font-size: clamp(2.2rem, 3.9vw, 3.4rem); line-height: 1.06; margin-bottom: 1.2rem; }
+h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.008em; margin-bottom: .45rem; }
 p { margin: 0 0 1rem; }
 .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
 .measure { max-width: 37rem; }
 .soft { color: var(--ink-soft); }
-.band { padding: clamp(4rem, 9vw, 7rem) 0; }
+.band { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 
 /* ---------- top bar ---------- */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
-.brand { display: flex; align-items: center; gap: .65rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.015em; text-decoration: none; }
-.brand img { width: 2.3rem; height: 2.3rem; border-radius: 22%; }
-.bar nav { display: flex; gap: 1.6rem; font-size: 1.05rem; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; }
+.brand { display: flex; align-items: center; gap: .7rem; font-family: var(--display); font-weight: 480; font-size: 1.45rem; letter-spacing: -0.01em; text-decoration: none; }
+.brand img { width: 2.2rem; height: 2.2rem; border-radius: 22%; }
+.bar nav { display: flex; gap: 1.8rem; font-size: 1.02rem; color: var(--on-wall-soft); }
 .bar nav a { text-decoration: none; padding: .4rem 0; }
-.bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.bar nav a:hover { color: var(--on-wall); }
+.bar nav a.get { color: var(--brass); }
 @media (max-width: 44rem) { .bar nav a.wide { display: none; } }
 
-.button { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; padding: .85rem 1.5rem; border-radius: 999px; }
-.button:hover { background: var(--evening); }
+.button { display: inline-block; background: var(--brass); color: var(--wall-deep); font-weight: 700; text-decoration: none; padding: .95rem 1.7rem; border-radius: .45rem; }
+.button:hover { background: #D8BA7E; }
 
-/* ---------- the wall and the shelf ---------- */
-.room { background: var(--wall); overflow: hidden; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; padding-top: clamp(1.5rem, 5vw, 4rem); }
-.hero-words { padding-bottom: clamp(2rem, 5vw, 4.5rem); }
-.hero-words h1 { margin-bottom: 1.4rem; }
-.hero-words .lead { font-size: 1.35rem; line-height: 1.45; max-width: 30rem; margin-bottom: 1.8rem; }
-.hero-words .second { margin-left: 1.25rem; font-weight: 700; }
-.shelf { height: 1.5rem; background: linear-gradient(var(--wood) 0 38%, var(--wood-dark) 38% 100%); box-shadow: 0 1.6rem 2.2rem -0.6rem rgba(27, 44, 38, .38); position: relative; }
-.under { padding: 2.6rem 0 3.2rem; display: flex; justify-content: flex-end; }
+/* ---------- the wall, the lamp and the shelf ---------- */
+.room { background: var(--wall); color: var(--on-wall); overflow: hidden; position: relative; }
+/* The picture light: it falls from above the frame and fades into the wall. */
+.room::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(52rem 34rem at 72% 30%, rgba(255, 236, 196, .2), rgba(255, 236, 196, .05) 55%, transparent 75%); }
+.room > * { position: relative; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: end; padding-top: clamp(2rem, 6vw, 5rem); }
+.hero-words { padding-bottom: clamp(2.5rem, 6vw, 5.5rem); }
+.hero-words h1 { margin-bottom: 1.6rem; }
+.hero-words .lead { font-size: 1.35rem; line-height: 1.5; max-width: 30rem; margin-bottom: 2.1rem; color: var(--on-wall-soft); }
+.hero-words .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin: 0; }
+.hero-words .second { font-weight: 600; }
+.shelf { height: 1.6rem; background: linear-gradient(#8A5C38 0 12%, var(--walnut) 12% 42%, var(--walnut-dark) 42% 100%); box-shadow: 0 2rem 2.6rem -0.4rem rgba(0, 0, 0, .55); }
+.under { padding: 2.8rem 0 3.4rem; display: flex; justify-content: flex-end; }
 @media (max-width: 54rem) {
+  .room::before { background: radial-gradient(34rem 26rem at 50% 62%, rgba(255, 236, 196, .2), transparent 72%); }
   .hero { grid-template-columns: 1fr; }
   .hero-words { padding-bottom: 1rem; }
   .under { justify-content: flex-start; }
 }
 
 /* a tablet, as the frame */
-.tablet { background: #15191A; padding: 3.2%; border-radius: 4.2% / 6.3%; box-shadow: 0 0 0 1px #2c3334 inset; }
+.tablet { background: #0D1011; padding: 3.2%; border-radius: 4.2% / 6.3%; box-shadow: 0 0 0 1px #2a3032 inset; }
 .tablet .screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-radius: 1.2% / 1.9%; }
 .tablet.shot .screen { aspect-ratio: 4 / 3; }
 .tablet .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero .tablet { box-shadow: 0 0 0 1px #2c3334 inset, -1.2rem 0 2.5rem -1.4rem rgba(27, 44, 38, .5); }
+.hero .tablet { box-shadow: 0 0 0 1px #33393b inset, 0 0 5rem rgba(255, 236, 196, .1), -1.4rem 0 2.6rem -1.2rem rgba(0, 0, 0, .7); }
 
 .show img { opacity: 0; }
 .show img.on { opacity: 1; z-index: 1; }
@@ -103,24 +117,29 @@ p { margin: 0 0 1rem; }
 .screen.card img { inset: 9% 22% 21%; width: 56%; height: 70%; rotate: -2deg; box-shadow: 0 0 0 clamp(.4rem, 1.2vw, .9rem) #F8F5EE, 0 clamp(1.4rem, 4vw, 3rem) 0 clamp(.4rem, 1.2vw, .9rem) #F8F5EE, 0 1.4rem 2rem 1rem rgba(0, 0, 0, .5); }
 .screen.card .caption { background: none; color: #2A2622; text-align: center; bottom: 7.5%; padding: 0 24%; rotate: -2deg; font-weight: 600; }
 .screen.mat .caption, .screen.wood .caption { background: none; padding-bottom: 2%; font-size: clamp(.8rem, 1.4vw, 1rem); }
-.caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 2.5rem 4% 3.2%; color: #fff; font-size: clamp(.9rem, 1.7vw, 1.2rem); font-weight: 500; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+.caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 2.5rem 4% 3.2%; color: #fff; font-family: var(--display); font-size: clamp(.95rem, 1.8vw, 1.3rem); font-weight: 400; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
 
-.try { display: grid; gap: .7rem; font-size: 1rem; }
+.try { display: grid; gap: .8rem; font-size: 1rem; color: var(--on-wall-soft); }
 .try .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-.seg { flex-wrap: wrap; }
-.seg { display: inline-flex; background: rgba(27, 44, 38, .12); border-radius: 999px; padding: .2rem; }
-.seg button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: .45rem 1.05rem; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 44, 38, .25); }
-.plain { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 2px solid rgba(27, 44, 38, .35); border-radius: 999px; padding: .35rem 1rem; cursor: pointer; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid rgba(236, 238, 232, .22); border-radius: .5rem; padding: .2rem; }
+.seg button { font: inherit; font-weight: 600; color: var(--on-wall-soft); background: none; border: 0; border-radius: .32rem; padding: .42rem .95rem; cursor: pointer; }
+.seg button:hover { color: var(--on-wall); }
+.seg button[aria-pressed="true"] { background: var(--on-wall); color: var(--wall-deep); }
+.plain { font: inherit; font-weight: 600; color: var(--on-wall); background: none; border: 1px solid rgba(236, 238, 232, .4); border-radius: .5rem; padding: .4rem 1rem; cursor: pointer; }
+.light .seg { border-color: var(--rule); }
+.light .seg button { color: var(--ink-soft); }
+.light .seg button:hover { color: var(--ink); }
+.light .seg button[aria-pressed="true"] { background: var(--ink); color: var(--mount); }
 
 /* ---------- three steps ---------- */
-.steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: 1.62fr 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); counter-reset: step; }
-.steps li { counter-increment: step; display: flex; flex-direction: column; }
-.steps .pic { height: clamp(13rem, 25vw, 19.5rem); display: flex; align-items: flex-end; justify-content: center; margin-bottom: 1.4rem; background: var(--wall-light); border-radius: 1.25rem; padding: 1.5rem 1.5rem 0; overflow: hidden; }
+.steps { list-style: none; margin: 3.2rem 0 0; padding: 0; display: grid; grid-template-columns: 1.62fr 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.75rem); counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-content: start; }
+.steps .pic { grid-column: 1 / -1; height: clamp(13rem, 25vw, 19.5rem); display: flex; align-items: flex-end; justify-content: center; margin-bottom: 1.6rem; background: var(--mount-shade); border-radius: .6rem; padding: 1.5rem 1.5rem 0; overflow: hidden; }
 .steps .pic.whole { align-items: center; padding-bottom: 1.5rem; }
 .steps .pic .tablet { width: min(100%, 23rem); }
-.steps h3::before { content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .6rem; border-radius: 50%; background: var(--lamp); font-size: 1.1rem; vertical-align: .08em; }
-.phone { background: #15191A; padding: .45rem .45rem 0; border-radius: 1.9rem 1.9rem 0 0; width: min(100%, 13.5rem); align-self: flex-end; height: 100%; overflow: hidden; }
+.steps li::before { content: counter(step); grid-row: 2 / span 2; font-family: var(--display); font-weight: 340; font-size: 3.4rem; line-height: .9; color: var(--walnut); }
+.steps h3, .steps p { grid-column: 2; }
+.phone { background: #0D1011; padding: .45rem .45rem 0; border-radius: 1.9rem 1.9rem 0 0; width: min(100%, 13.5rem); align-self: flex-end; height: 100%; overflow: hidden; }
 .phone img { border-radius: 1.5rem 1.5rem 0 0; width: 100%; }
 @media (max-width: 54rem) {
   .steps { grid-template-columns: 1fr 1fr; }
@@ -128,55 +147,74 @@ p { margin: 0 0 1rem; }
 }
 @media (max-width: 34rem) { .steps { grid-template-columns: 1fr; } .steps .pic { height: 17rem; } }
 
+/* ---------- the two ways a picture travels ---------- */
+.reach { background: var(--mount-shade); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: 2.8rem; }
+.way { background: var(--mount); border-radius: .6rem; padding: clamp(1.5rem, 3vw, 2.4rem); display: flex; flex-direction: column; }
+.way svg { width: 100%; height: auto; margin-bottom: 1.6rem; }
+.way h3 { font-family: var(--display); font-weight: 420; font-size: 1.85rem; letter-spacing: -0.015em; margin-bottom: .7rem; }
+.way p:last-child { margin-bottom: 0; }
+.way .cost { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-weight: 700; }
+.way .cost span { display: block; font-weight: 400; color: var(--ink-soft); }
+@media (max-width: 50rem) { .ways { grid-template-columns: 1fr; } }
+
 /* ---------- on the shelf ---------- */
-.shelfside { background: var(--wall-light); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .split.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 54rem) { .split, .split.flip { grid-template-columns: 1fr; } }
 .tabs { margin-bottom: 1rem; }
-.facts { list-style: none; margin: 1.5rem 0 0; padding: 0; }
-.facts li { padding: .7rem 0; border-top: 2px solid rgba(27, 44, 38, .12); }
-.facts li:last-child { border-bottom: 2px solid rgba(27, 44, 38, .12); }
+.facts { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+.facts li { padding: .72rem 0; border-top: 1px solid var(--rule); }
+.facts li:last-child { border-bottom: 1px solid var(--rule); }
 
 /* ---------- people ---------- */
+.peopleband { background: var(--mount-shade); }
 table.roles { width: 100%; border-collapse: collapse; margin-top: 1.75rem; font-size: 1.1rem; }
-.roles th, .roles td { padding: .75rem .5rem; border-bottom: 2px solid rgba(27, 44, 38, .12); text-align: center; }
+.roles th, .roles td { padding: .8rem .5rem; border-bottom: 1px solid var(--rule); text-align: center; }
 .roles th[scope="row"], .roles thead th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
-.roles thead th { font-weight: 800; vertical-align: bottom; line-height: 1.2; }
-.yes { display: inline-block; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--evening); vertical-align: middle; }
-.no { display: inline-block; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 2px solid rgba(27, 44, 38, .3); vertical-align: middle; }
+.roles thead th { font-weight: 700; vertical-align: bottom; line-height: 1.2; }
+.yes { display: inline-block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--walnut); vertical-align: middle; }
+.no { display: inline-block; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 1.5px solid rgba(19, 26, 27, .3); vertical-align: middle; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.people-pic { display: flex; justify-content: center; background: var(--wall); border-radius: 1.25rem; padding: 2.25rem 1.5rem 0; height: 30rem; overflow: hidden; }
+.people-pic { display: flex; justify-content: center; background: var(--mount); border-radius: .6rem; padding: 2.25rem 1.5rem 0; height: 30rem; overflow: hidden; }
 .people-pic .phone { width: min(100%, 17rem); }
 
-/* ---------- evening: privacy ---------- */
-.dark { background: var(--evening); color: #EEF3EC; }
-.dark .soft { color: #B9CBC0; }
-.dark a:hover { text-decoration-color: var(--lamp); }
+/* ---------- back on the wall: privacy ---------- */
+.dark { background: var(--wall); color: var(--on-wall); }
+.dark .soft { color: var(--on-wall-soft); }
 .promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; }
-.promises div { padding: 1.5rem 0; border-top: 2px solid rgba(238, 243, 236, .18); }
-.promises h3 { color: var(--lamp); }
-.promises p { margin: 0; }
+.promises div { padding: 1.6rem 0; border-top: 1px solid rgba(236, 238, 232, .2); }
+.promises h3 { color: var(--brass); }
+.promises p { margin: 0; color: var(--on-wall-soft); }
 @media (max-width: 44rem) { .promises { grid-template-columns: 1fr; } }
 
 /* ---------- get it ---------- */
-.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
-.store { background: var(--wall-light); border-radius: 1.25rem; padding: 1.6rem 1.75rem; }
+/* The price, as on the small plate beside a picture in a gallery. */
+.plate { margin-top: 2.6rem; border: 1px solid var(--rule); border-radius: .6rem; background: #F7F7F2; max-width: 50rem; }
+.plate div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .4rem 2rem; padding: 1.5rem clamp(1.25rem, 3vw, 2.2rem); }
+.plate div + div { border-top: 1px solid var(--rule); }
+.plate dt { font-family: var(--display); font-size: 1.5rem; font-weight: 420; letter-spacing: -0.012em; line-height: 1.2; }
+.plate dd { margin: 0; }
+.plate dd strong { display: block; }
+.plate dd span { color: var(--ink-soft); }
+@media (max-width: 40rem) { .plate div { grid-template-columns: 1fr; } }
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; max-width: 50rem; }
+.store { border: 1px solid var(--rule); border-radius: .6rem; padding: 1.5rem clamp(1.25rem, 3vw, 2.2rem); }
 .store p { margin: 0; }
-.soon { display: inline-block; margin-top: 1rem; font-weight: 700; background: var(--lamp); border-radius: 999px; padding: .3rem 1rem; }
+.soon { display: inline-block; margin-top: 1rem; font-weight: 700; color: var(--walnut); border: 1.5px solid var(--walnut); border-radius: .35rem; padding: .2rem .8rem; }
 @media (max-width: 44rem) { .stores { grid-template-columns: 1fr; } }
 
 /* ---------- questions ---------- */
 .questions { padding-top: 0; }
-details { border-top: 2px solid rgba(27, 44, 38, .12); }
-details:last-of-type { border-bottom: 2px solid rgba(27, 44, 38, .12); }
-summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; padding: 1.1rem 2.5rem 1.1rem 0; list-style: none; position: relative; }
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 700; font-size: 1.22rem; padding: 1.15rem 2.5rem 1.15rem 0; list-style: none; position: relative; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; position: absolute; right: .25rem; top: .8rem; font-size: 1.7rem; font-weight: 400; line-height: 1.2; }
+summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-size: 1.7rem; font-weight: 300; line-height: 1.2; color: var(--walnut); }
 details[open] summary::after { content: "\2212"; }
 details p { max-width: 40rem; }
 
-footer { background: var(--evening-deep); color: #B9CBC0; padding: 2.5rem 0; font-size: 1.05rem; }
+footer { background: var(--wall-deep); color: var(--on-wall-soft); padding: 2.6rem 0; font-size: 1.02rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; }
 footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 footer p { margin: 0; }
@@ -189,10 +227,11 @@ footer p { margin: 0; }
     <a class="brand" href="./"><img src="img/icon-96.png" alt="" width="96" height="96">Family Frame</a>
     <nav aria-label="On this page">
       <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#reach">At home and away</a>
       <a class="wide" href="#people">Who can send</a>
       <a class="wide" href="#privacy">Privacy</a>
       <a href="support.html">Help</a>
-      <a href="#get">Get it</a>
+      <a class="get" href="#get">Get it</a>
     </nav>
   </header>
 
@@ -201,7 +240,7 @@ footer p { margin: 0; }
     <div class="hero-words">
       <h1>A spare tablet becomes grandma's picture frame.</h1>
       <p class="lead">Stand it on the shelf and plug it in. The family sends photos and short videos from their own phones, and she never has to touch it.</p>
-      <p><a class="button" href="#get">Get Family Frame</a><a class="second" href="#how">See how it works</a></p>
+      <p class="actions"><a class="button" href="#get">Get Family Frame</a><a class="second" href="#how">See how it works</a></p>
     </div>
     <div class="tablet">
       <div class="screen show fade" id="show">
@@ -245,8 +284,8 @@ footer p { margin: 0; }
 
 <section class="band" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 id="how-h">Set up in the time it takes to make tea</h2>
-    <p class="measure soft">The same app goes on the tablet and on the phones. It asks once what the device is for.</p>
+    <h2 id="how-h">One app, on the tablet and on the phones</h2>
+    <p class="measure soft">Family Frame is a single app. On a tablet it is the frame; on a phone it sends the pictures. It asks once which of the two a device is, and setting up takes about as long as making tea.</p>
     <ol class="steps">
       <li>
         <div class="pic whole"><div class="tablet shot"><div class="screen"><img src="img/frame-welcome.webp" alt="The frame's first screen: a code, a square code and three short steps" width="1376" height="1032" loading="lazy"></div></div></div>
@@ -267,7 +306,44 @@ footer p { margin: 0; }
   </div>
 </section>
 
-<section class="band shelfside" aria-labelledby="shelf-h">
+<section class="band reach" id="reach" aria-labelledby="reach-h">
+  <div class="wrap">
+    <h2 id="reach-h">Two ways a picture gets there</h2>
+    <p class="measure soft">Which one you need depends on where the family lives. Many frames only ever use the first.</p>
+    <div class="ways">
+      <div class="way">
+        <svg viewBox="0 0 480 170" role="img" aria-label="A phone and a frame under one roof, with a line straight from one to the other">
+          <path d="M40 78 L240 18 L440 78" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 72 V150 H410 V72" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <rect x="112" y="84" width="34" height="58" rx="6" fill="#131A1B"/><rect x="116" y="89" width="26" height="46" rx="2" fill="#C9A868"/>
+          <rect x="296" y="88" width="84" height="56" rx="6" fill="#131A1B"/><rect x="302" y="94" width="72" height="44" rx="2" fill="#C9A868"/>
+          <path d="M160 113 H280" stroke="#131A1B" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <path d="M272 105 L284 113 L272 121" fill="none" stroke="#131A1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>At home, on the same Wi-Fi</h3>
+        <p>When a phone and the frame are on the same Wi-Fi, pictures go straight from one to the other and nowhere else. Family who live there send whenever they like; everyone else sends when they visit.</p>
+        <p class="cost">Included with the app<span>No service, no account and no subscription, ever.</span></p>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 480 170" role="img" aria-label="A phone in one house and a frame in another, with a locked parcel travelling between them">
+          <path d="M24 86 L92 52 L160 86" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 82 V150 H144 V82" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <path d="M320 86 L388 52 L456 86" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M336 82 V150 H440 V82" fill="none" stroke="#6E472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <rect x="76" y="92" width="30" height="50" rx="5" fill="#131A1B"/><rect x="80" y="97" width="22" height="39" rx="2" fill="#C9A868"/>
+          <rect x="352" y="94" width="72" height="48" rx="5" fill="#131A1B"/><rect x="357" y="99" width="62" height="38" rx="2" fill="#C9A868"/>
+          <path d="M120 117 C170 60, 300 60, 340 113" fill="none" stroke="#131A1B" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <rect x="216" y="62" width="36" height="28" rx="5" fill="#131A1B"/><path d="M224 62 V54 a10 10 0 0 1 20 0 V62" fill="none" stroke="#131A1B" stroke-width="4"/><circle cx="234" cy="76" r="4" fill="#C9A868"/>
+        </svg>
+        <h3>From anywhere, with remote updates</h3>
+        <p>Turn on remote updates and everyone you have let onto the frame can send from across town or across the world. Each picture is locked on the phone so that only the frame can open it; the service that carries it cannot look.</p>
+        <p class="cost">Optional subscription: US$0.99 a month or US$9.99 a year<span>United States prices. One subscription covers up to ten of your family's frames, and nobody who sends needs one of their own.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" aria-labelledby="shelf-h">
   <div class="wrap split">
     <div>
       <h2 id="shelf-h">On the shelf, it looks after itself</h2>
@@ -298,7 +374,7 @@ footer p { margin: 0; }
   </div>
 </section>
 
-<section class="band" id="people" aria-labelledby="people-h">
+<section class="band peopleband" id="people" aria-labelledby="people-h">
   <div class="wrap split flip">
     <div>
       <h2 id="people-h">Everyone sends from their own phone</h2>
@@ -339,7 +415,10 @@ footer p { margin: 0; }
   <div class="wrap">
     <h2 id="get-h">Pay once. Keep it.</h2>
     <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhone, iPad and Android work together in any mix.</p>
-    <p class="measure soft">Sending from anywhere else is an optional extra, called remote updates: a subscription at US$0.99 a month or US$9.99 a year in the United States, and one subscription covers all of a family's frames, up to ten.</p>
+    <dl class="plate">
+      <div><dt>The app</dt><dd><strong>One purchase</strong><span>The frame, sending on its own Wi-Fi, every setting, as many people as you let in. Nothing to renew.</span></dd></div>
+      <div><dt>Remote updates</dt><dd><strong>US$0.99 a month or US$9.99 a year, if you want it</strong><span>Sending from anywhere. Bought inside the app; one subscription covers up to ten of your family's frames. Prices differ by country and the app shows yours before you buy.</span></dd></div>
+    </dl>
     <div class="stores">
       <div class="store">
         <h3>iPhone and iPad</h3>
@@ -360,7 +439,7 @@ footer p { margin: 0; }
     <h2 id="q-h">Questions people ask</h2>
     <details>
       <summary>Does the phone have to be in the same house?</summary>
-      <p>Without anything extra, yes: the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is the optional extra, remote updates. It is being tried by invitation now; when it opens it is a subscription bought in the app, planned at US$1 a month or US$10 a year, and one subscription covers all of a family's frames, up to ten. Pictures sent that way are locked on the phone so that only the frame can open them.</p>
+      <p>Without anything extra, yes: the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is the optional extra, remote updates: a subscription bought in the app at US$0.99 a month or US$9.99 a year in the United States. One subscription covers all of a family's frames, up to ten, and the people who send need none of their own. Pictures sent that way are locked on the phone so that only the frame can open them.</p>
     </details>
     <details>
       <summary>Can I send videos?</summary>
