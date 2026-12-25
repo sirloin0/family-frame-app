@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family Frame: turn a spare tablet into the family's picture frame</title>
-<meta name="description" content="Family Frame turns a spare tablet into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.">
-<meta property="og:title" content="Family Frame: a spare tablet becomes the family's picture frame">
-<meta property="og:description" content="Stand a tablet on the shelf and the family sends photos and short videos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
+<title>Family Frame: a spare tablet or a television becomes the family's picture frame</title>
+<meta name="description" content="Family Frame turns a spare tablet or a television into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.">
+<meta property="og:title" content="Family Frame: a spare tablet or a television becomes the family's picture frame">
+<meta property="og:description" content="Stand a tablet on the shelf, or use the television, and the family sends photos and short videos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
 <meta property="og:image" content="https://sirloin0.github.io/family-frame-app/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sirloin0.github.io/family-frame-app/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Family Frame", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android", "description": "Family Frame turns a spare tablet into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.", "url": "https://sirloin0.github.io/family-frame-app/", "image": "https://sirloin0.github.io/family-frame-app/img/og.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Family Frame", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android, Android TV", "description": "Family Frame turns a spare tablet or a television into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.", "url": "https://sirloin0.github.io/family-frame-app/", "image": "https://sirloin0.github.io/family-frame-app/img/og.jpg"}</script>
 <link rel="icon" href="img/icon-96.png">
 <link rel="preload" href="atkinson.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
@@ -95,6 +95,12 @@ p { margin: 0 0 1rem; }
 .tablet .screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-radius: 1.2% / 1.9%; }
 .tablet.shot .screen { aspect-ratio: 4 / 3; }
 .tablet .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a television, as the frame: the same picture behind a thin edge, hung on the wall above the shelf */
+.tablet.tv { padding: 1.3%; border-radius: .5rem; }
+.tablet.tv .screen, .tablet.shot.tv .screen { aspect-ratio: 16 / 9; border-radius: .12rem; }
+.hero .tablet.tv { margin-bottom: clamp(2.4rem, 5vw, 4.4rem); }
+.hero .tablet, .hero .tablet .screen { transition: padding .5s ease, margin .5s ease, border-radius .5s ease; }
+@media (prefers-reduced-motion: reduce) { .hero .tablet, .hero .tablet .screen { transition: none; } }
 .hero .tablet { box-shadow: 0 0 0 1px #33393b inset, 0 0 5rem rgba(255, 236, 196, .1), -1.4rem 0 2.6rem -1.2rem rgba(0, 0, 0, .7); }
 
 .show img { opacity: 0; }
@@ -181,20 +187,6 @@ table.roles { width: 100%; border-collapse: collapse; margin-top: 1.75rem; font-
 .people-pic { display: flex; justify-content: center; background: var(--mount); border-radius: .6rem; padding: 2.25rem 1.5rem 0; height: 30rem; overflow: hidden; }
 .people-pic .phone { width: min(100%, 17rem); }
 
-/* ---------- what is new ---------- */
-.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: 2.8rem; }
-.news > div { padding: 1.6rem 0; border-top: 1px solid var(--rule); }
-.news h3 { font-family: var(--display); font-weight: 420; font-size: 1.6rem; letter-spacing: -0.015em; margin-bottom: .6rem; }
-.news p:last-child { margin-bottom: 0; }
-@media (max-width: 44rem) { .news { grid-template-columns: 1fr; } }
-.tvrow { margin-top: 2.8rem; align-items: center; }
-.tvrow h3 { font-family: var(--display); font-weight: 420; font-size: 1.85rem; letter-spacing: -0.015em; margin-bottom: .7rem; }
-.tvrow .tag { display: inline-block; font-size: .95rem; font-weight: 700; color: var(--walnut); border: 1.5px solid var(--walnut); border-radius: .35rem; padding: .05rem .6rem; margin-bottom: .9rem; }
-/* a television, as the frame */
-.tv { background: #0D1011; padding: 1.4%; border-radius: .5rem; box-shadow: 0 0 0 1px #2a3032 inset, 0 1.6rem 2.4rem -1.2rem rgba(0, 0, 0, .45); }
-.tv .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: .15rem; }
-.tv .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tvfoot { width: 34%; height: .55rem; margin: 0 auto; background: #0D1011; border-radius: 0 0 .5rem .5rem; }
 
 /* ---------- back on the wall: privacy ---------- */
 .dark { background: var(--wall); color: var(--on-wall); }
@@ -246,7 +238,6 @@ footer p { margin: 0; }
       <a class="wide" href="#how">How it works</a>
       <a class="wide" href="#reach">At home and away</a>
       <a class="wide" href="#people">Who can send</a>
-      <a class="wide" href="#new">New</a>
       <a class="wide" href="#privacy">Privacy</a>
       <a href="support.html">Help</a>
       <a class="get" href="#get">Get it</a>
@@ -256,11 +247,11 @@ footer p { margin: 0; }
   <main id="top">
   <div class="wrap hero">
     <div class="hero-words">
-      <h1>A spare tablet becomes grandma's picture frame.</h1>
-      <p class="lead">Stand it on the shelf and plug it in. The family sends photos and short videos from their own phones, and she never has to touch it.</p>
+      <h1>A spare tablet or the TV becomes grandma's picture frame.</h1>
+      <p class="lead">Stand a tablet on the shelf, or open the app on the TV. The family sends photos and short videos from their own phones, and she never has to touch it.</p>
       <p class="actions"><a class="button" href="#get">Get Family Frame</a><a class="second" href="#how">See how it works</a></p>
     </div>
-    <div class="tablet">
+    <div class="tablet" id="frame">
       <div class="screen show fade" id="show">
         <img class="on" src="img/pic1.webp" alt="A frame showing a photo of a black puppy looking up" data-words="Biscuit's first day home" width="1280" height="800">
         <img src="img/pic2.webp" alt="A frame showing a sunset over a field with a row of trees" data-words="Sunset behind the farm" width="1280" height="800" loading="lazy">
@@ -275,6 +266,13 @@ footer p { margin: 0; }
   <div class="shelf"></div>
   <div class="wrap under">
     <div class="try">
+      <div class="row">
+        <span id="on-label">The frame can be:</span>
+        <span class="seg" role="group" aria-labelledby="on-label">
+          <button type="button" data-on="" aria-pressed="true">A tablet on the shelf</button>
+          <button type="button" data-on="tv" aria-pressed="false">A television on the wall</button>
+        </span>
+      </div>
       <div class="row">
         <span id="try-label">From one picture to the next, as on the frame:</span>
         <span class="seg" role="group" aria-labelledby="try-label">
@@ -302,18 +300,18 @@ footer p { margin: 0; }
 
 <section class="band" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 id="how-h">One app, on the tablet and on the phones</h2>
-    <p class="measure soft">Family Frame is a single app. On a tablet it is the frame; on a phone it sends the pictures. It asks once which of the two a device is, and setting up takes about as long as making tea.</p>
+    <h2 id="how-h">One app, on the frame and on the phones</h2>
+    <p class="measure soft">Family Frame is a single app. On a tablet or a television it is the frame; on a phone it sends the pictures. A tablet is asked once which of the two it is, a television is always the frame, and setting up takes about as long as making tea.</p>
     <ol class="steps">
       <li>
         <div class="pic whole"><div class="tablet shot"><div class="screen"><img src="img/frame-welcome.webp" alt="The frame's first screen: a code, a square code and three short steps" width="1376" height="1032" loading="lazy"></div></div></div>
-        <h3>Stand the tablet up</h3>
-        <p>Install Family Frame, choose "This tablet is the picture frame" and plug it in. It shows a code and waits for its first pictures.</p>
+        <h3>Set up the frame</h3>
+        <p>On a tablet, install Family Frame, choose "This tablet is the picture frame" and plug it in. On a television, install it and open it with the remote. Either way it shows a code and waits for its first pictures.</p>
       </li>
       <li>
         <div class="pic"><div class="phone"><img src="img/phone-frames.webp" alt="The phone app listing Grandma's frame" width="660" height="1434" loading="lazy"></div></div>
         <h3>Point your phone at it</h3>
-        <p>Install it on your phone, choose "I send pictures to a frame" and point the camera at the square code.</p>
+        <p>Install it on your phone, choose "I send pictures to a frame" and point the camera at the square code. Not in the room? Type the code instead: it works from anywhere.</p>
       </li>
       <li>
         <div class="pic"><div class="phone"><img src="img/phone-album.webp" alt="The phone app showing twelve pictures sent to Grandma's frame" width="660" height="1434" loading="lazy"></div></div>
@@ -339,7 +337,7 @@ footer p { margin: 0; }
           <path d="M272 105 L284 113 L272 121" fill="none" stroke="#131A1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h3>At home, on the same Wi-Fi</h3>
-        <p>When a phone and the frame are on the same Wi-Fi, pictures go straight from one to the other and nowhere else. Family who live there send whenever they like; everyone else sends when they visit.</p>
+        <p>When a phone and the frame are on the same Wi-Fi (for a television, the same home network), pictures go straight from one to the other and nowhere else. Family who live there send whenever they like; everyone else sends when they visit.</p>
         <p class="cost">Included with the app<span>No service, no account and no subscription, ever.</span></p>
       </div>
       <div class="way">
@@ -364,9 +362,9 @@ footer p { margin: 0; }
 <section class="band light" aria-labelledby="shelf-h">
   <div class="wrap split">
     <div>
-      <h2 id="shelf-h">On the shelf, it looks after itself</h2>
+      <h2 id="shelf-h">On the shelf or on the wall, it looks after itself</h2>
       <p>The frame shows the family's pictures and short videos one after another, all day. A new one can show up the moment it arrives. A video plays without sound until someone at the frame touches "Sound on".</p>
-      <p>When someone does touch the screen, a plain menu offers the pictures, the settings and the people. Left alone, it goes away again. Taking anything off asks first.</p>
+      <p>When someone does touch the screen, or presses OK on the television's remote, a plain menu offers the pictures, the settings and the people. Left alone, it goes away again. Taking anything off asks first, and what was taken off can be put back for 30 days.</p>
       <ul class="facts">
         <li>How long each picture stays, from ten seconds to an hour</li>
         <li>Shuffled, newest first or oldest first</li>
@@ -377,9 +375,9 @@ footer p { margin: 0; }
         <li>Videos shown or left out; titles and notes, the time, dark at night</li>
         <li>Seven kinds of lettering and four sizes for the words and the clock</li>
         <li>The clock in the time zone you choose</li>
-        <li>Swipe to see the next picture now, or the one that just went by</li>
-        <li>"Recently removed": 30 days to put back a picture that was taken off</li>
-        <li>An old iPad or Android tablet is enough</li>
+        <li>Swipe, or press left and right on the remote, for the next picture now or the one that just went by</li>
+        <li>The same picture sent twice shows once: the frame takes the copy off</li>
+        <li>An old iPad or Android tablet is enough, and so is a television with Android TV or Google TV</li>
       </ul>
     </div>
     <div>
@@ -387,8 +385,9 @@ footer p { margin: 0; }
         <button type="button" data-shot="settings" aria-pressed="true">Settings</button>
         <button type="button" data-shot="pictures" aria-pressed="false">Pictures</button>
         <button type="button" data-shot="people" aria-pressed="false">People</button>
+        <button type="button" data-shot="tv" aria-pressed="false">On a television</button>
       </div>
-      <div class="tablet shot"><div class="screen"><img id="shot" src="img/frame-settings.webp" alt="The frame's Settings screen" width="1376" height="1032" loading="lazy"></div></div>
+      <div class="tablet shot" id="shotframe"><div class="screen"><img id="shot" src="img/frame-settings.webp" alt="The frame's Settings screen" width="1376" height="1032" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -405,38 +404,16 @@ footer p { margin: 0; }
         <tbody>
           <tr><th scope="row">Send pictures and videos, with a title or note</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Change the words on what they sent, or take it back</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Save what they sent back to their phone, full size</th><td><span class="yes"></span><span class="sr">Yes</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Save any picture on the frame to their phone</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Change the words on any picture, or take it off</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Change the frame's settings</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
           <tr><th scope="row">Decide who may send</th><td><span class="no"></span><span class="sr">No</span></td><td><span class="yes"></span><span class="sr">Yes</span></td></tr>
         </tbody>
       </table>
-      <p class="soft" style="margin-top:1.25rem">A frame owner's phone offers what the frame's own screen does, so the one who set it up can look after it without asking grandma to press anything. One phone can send to several frames.</p>
+      <p class="soft" style="margin-top:1.25rem">A frame owner's phone offers what the frame's own screen does, so the one who set it up can look after it without asking grandma to press anything. One phone can send to several frames, and a code can be used from anywhere, so nobody has to visit to be let in.</p>
     </div>
     <div class="people-pic"><div class="phone"><img src="img/phone-people.webp" alt="The People screen: this frame, Emma as frame owner, Sophie and Dan as members" width="660" height="1434" loading="lazy"></div></div>
-  </div>
-</section>
-
-<section class="band" id="new" aria-labelledby="new-h">
-  <div class="wrap">
-    <h2 id="new-h">New in Family Frame</h2>
-    <p class="measure soft">What versions 1.0.4 and 1.0.5 brought, in December 2026.</p>
-<!--tv-->
-    <div class="split tvrow">
-      <div><div class="tv"><div class="screen"><img src="img/tv-frame.webp" alt="A television showing a photo of a lake behind reeds in a wooden frame, with the words The lake in June and the time" width="1280" height="720" loading="lazy"></div></div><div class="tvfoot"></div></div>
-      <div>
-        <span class="tag">New in 1.0.5</span>
-        <h3>A television can be the frame</h3>
-        <p>On a television with Android TV or Google TV, Family Frame opens straight as the frame. A TV is only ever the frame: the pictures still come from the family's phones. The remote does what a finger does on a tablet: OK opens the menu, left and right change the picture.</p>
-        <p class="soft">This is brand new. So far it has run on Google's Android TV 13 test device on a computer, not on a real television set. If yours misbehaves, <a href="support.html">tell us</a>.</p>
-      </div>
-    </div>
-<!--/tv-->
-    <div class="news">
-      <div><h3>A frame does not lose pictures</h3><p>Whatever is taken off a frame, by anyone, stays on that frame for 30 days. "Recently removed" in the frame's menu puts it back. And if a frame ever cannot read its list of pictures, it stops and says so on its screen. Nothing is removed, and the frame offers to put the pictures back.</p></div>
-      <div><h3>The full-size picture, saved to your phone</h3><p>With each picture the phone now sends the full-size one too, without the place it was taken or the phone's model. A frame owner opens any picture in their app and chooses "Save to phone"; a member can save their own. Away from the frame's Wi&#8209;Fi that needs remote updates and takes a few minutes. The frame keeps full-size pictures while it has room.</p></div>
-      <div><h3>A code works from anywhere</h3><p>Someone you invite no longer has to be in the house to use their code: it can be typed in from anywhere, with no subscription. Sending pictures from somewhere else still needs remote updates.</p></div>
-      <div><h3>No doubles, and no limit of 100</h3><p>When the very same picture arrives twice, the frame takes the later copy off by itself. And when the phone's picture chooser stops at 100, "Choose from files" sends as many as you like.</p></div>
-    </div>
   </div>
 </section>
 
@@ -449,6 +426,8 @@ footer p { margin: 0; }
       <div><h3>No ads, no tracking</h3><p>The app has no advertising and no analytics in it, and it does not report what you do.</p></div>
       <div><h3>Straight to the frame</h3><p>On the same Wi-Fi a picture goes from the phone to the frame and nowhere else.</p></div>
       <div><h3>Less than the camera saved</h3><p>Details a camera hides in a photo or a video, such as where it was taken, are left out before it is sent.</p></div>
+      <div><h3>Nothing lost by accident</h3><p>Whatever is taken off a frame stays on it for 30 days, and "Recently removed" in its menu puts it back. A frame that cannot read its list of pictures stops and says so. It never quietly starts again empty.</p></div>
+      <div><h3>Full size when you want it back</h3><p>The frame keeps the full-size picture while it has room, so a frame owner can save any picture to their phone later, and anyone can save the ones they sent.</p></div>
     </div>
     <p style="margin-top:2rem"><a href="privacy.html">Read the privacy policy</a></p>
   </div>
@@ -457,7 +436,7 @@ footer p { margin: 0; }
 <section class="band" id="get" aria-labelledby="get-h">
   <div class="wrap">
     <h2 id="get-h">Pay once. Keep it.</h2>
-    <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhone, iPad and Android work together in any mix.</p>
+    <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhones, iPads, Android phones and tablets and a television work together in any mix.</p>
     <dl class="plate">
       <div><dt>The app</dt><dd><strong>One purchase</strong><span>The frame, sending on its own Wi-Fi, every setting, as many people as you let in. Nothing to renew.</span></dd></div>
       <div><dt>Remote updates</dt><dd><strong>US$0.99 a month or US$9.99 a year, if you want it</strong><span>Sending from anywhere. Bought inside the app; one subscription covers up to ten of your family's frames. Prices differ by country and the app shows yours before you buy.</span></dd></div>
@@ -465,12 +444,12 @@ footer p { margin: 0; }
     <div class="stores">
       <div class="store">
         <h3>iPhone and iPad</h3>
-        <p class="soft">On the App Store as "Familyhome Photo Frame". iOS and iPadOS 15 or later, so an iPad Air 2 or iPad mini 4 can be the frame.</p>
+        <p class="soft">On the App Store as "Familyhome Photo Frame". iOS and iPadOS 15 or later, so an iPad Air 2 or iPad mini 4 can be the frame. Apple TV as the frame is to follow.</p>
         <span class="soon">Coming soon</span>
       </div>
       <div class="store">
-        <h3>Android phones and tablets</h3>
-        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer.<!--tv--> New: a television with Android TV or Google TV can be the frame too.<!--/tv--></p>
+        <h3>Android phones, tablets and televisions</h3>
+        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer. A television with Android TV or Google TV can be the frame.</p>
         <span class="soon">Coming soon</span>
       </div>
     </div>
@@ -494,15 +473,19 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary>A picture went by too fast. Can I get it back?</summary>
-      <p>Swipe the frame's screen to the right for the one before, and to the left for the next one now.</p>
+      <p>Swipe the frame's screen to the right for the one before, and to the left for the next one now. On a television, press left on the remote for the one before and right for the next.</p>
     </details>
     <details>
       <summary>Does grandma need to learn anything?</summary>
-      <p>No. Once the tablet is set up and plugged in it shows pictures and needs nothing. If she wants to, she can touch the screen and take a picture off or change how long each one stays; nothing is taken off without asking first.</p>
+      <p>No. Once the tablet is set up and plugged in it shows pictures and needs nothing. If she wants to, she can touch the screen, or press OK on the television's remote, and take a picture off or change how long each one stays. It asks first, and a picture taken off by mistake can be put back for 30 days.</p>
     </details>
     <details>
-      <summary>What kind of tablet do I need?</summary>
-      <p>Almost any: an iPad on iPadOS 15 or later, or an Android tablet on Android 5.0 or later. It needs Wi-Fi, a charger and something to lean on.</p>
+      <summary>What can be the frame?</summary>
+      <p>Almost any tablet: an iPad on iPadOS 15 or later, or an Android tablet on Android 5.0 or later. It needs Wi-Fi, a charger and something to lean on. Or a television with Android TV or Google TV, on your home network.</p>
+    </details>
+    <details>
+      <summary>Can my TV be the frame?</summary>
+      <p>If it runs Android TV or Google TV, yes. Install Family Frame from Google Play on the television and it opens as the frame. A television is only ever the frame: pictures are sent to it from phones, like to any frame. The remote does what a finger does on a tablet: OK opens the menu, left and right change the picture, and during a video down pauses it and up gives it its sound.</p>
     </details>
     <details>
       <summary>How do I keep the tablet on its pictures?</summary>
@@ -514,21 +497,19 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary>Can I get a picture from the frame back onto my phone?</summary>
-      <p>Yes. Open the picture in your app and choose "Save to phone": a frame owner any picture on the frame, a member the ones they sent. You get the full-size picture if the frame has it (pictures sent since version 1.0.4, while the frame had room), otherwise the picture as the frame shows it. Away from the frame's Wi-Fi this needs remote updates and takes a few minutes.</p>
+      <p>Yes. Open the picture in your app and choose "Save to phone": a frame owner any picture on the frame, a member the ones they sent. You get the full-size picture if the frame has it (it keeps them while it has room), otherwise the picture as the frame shows it. Away from the frame's Wi-Fi this needs remote updates and takes a few minutes.</p>
     </details>
-<!--tv-->
     <details>
-      <summary>Can a television be the frame?</summary>
-      <p>Yes, since version 1.0.5: a television with Android TV or Google TV. Install Family Frame from Google Play on the TV and it opens as the frame. The remote's OK opens the menu, left and right change the picture, and pictures are sent from a phone as to any frame. It is new and has so far run only on Google's Android TV test device on a computer, not on a real television set.</p>
+      <summary>What if the same picture is sent twice?</summary>
+      <p>The frame notices when the very same picture arrives a second time and takes the later copy off by itself, so it shows once. Like anything taken off, the copy can be put back for 30 days. Videos are left alone.</p>
     </details>
-<!--/tv-->
     <details>
       <summary>Can one phone send to more than one frame?</summary>
-      <p>Yes: grandma's, your parents', your own. Each frame gives you its own code, and you can be an owner of one and a member of another.</p>
+      <p>Yes: grandma's tablet, your parents' television, your own. Each frame gives you its own code, and you can be an owner of one and a member of another.</p>
     </details>
     <details>
       <summary>Does the frame need a second device?</summary>
-      <p>Yes. Pictures are sent to the frame from a phone or another tablet; they are not added on the frame itself.</p>
+      <p>Yes. Pictures are sent to the frame from a phone or another tablet; they are not added on the frame itself, whether it is a tablet or a television.</p>
     </details>
   </div>
 </section>
@@ -573,15 +554,24 @@ footer p { margin: 0; }
       document.querySelectorAll('[data-look]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
     });
   });
+  var frame = document.getElementById('frame');
+  document.querySelectorAll('[data-on]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      frame.classList.toggle('tv', b.dataset.on === 'tv');
+      document.querySelectorAll('[data-on]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
+  });
   var pause = document.getElementById('pause');
   function setPaused(p) { paused = p; pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Play' : 'Pause'; run(); }
   pause.addEventListener('click', function () { setPaused(!paused); });
   if (still) { mode('none'); setPaused(true); } else { run(); }
 
-  var shot = document.getElementById('shot'), names = { settings: "The frame's Settings screen", pictures: "The frame's Pictures screen with twelve pictures", people: "The frame's People screen" };
+  var shot = document.getElementById('shot'), names = { settings: "The frame's Settings screen", pictures: "The frame's Pictures screen with twelve pictures", people: "The frame's People screen", tv: "The frame's menu on a television: Back to the pictures, Pictures, Settings, People and How to use the remote" };
+  var shotframe = document.getElementById('shotframe');
   document.querySelectorAll('[data-shot]').forEach(function (b) {
     b.addEventListener('click', function () {
       shot.src = 'img/frame-' + b.dataset.shot + '.webp'; shot.alt = names[b.dataset.shot];
+      shotframe.classList.toggle('tv', b.dataset.shot === 'tv');
       document.querySelectorAll('[data-shot]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
     });
   });
