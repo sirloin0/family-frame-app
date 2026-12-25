@@ -170,6 +170,9 @@ p { margin: 0 0 1rem; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .split.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 54rem) { .split, .split.flip { grid-template-columns: 1fr; } }
+.standrow { margin-top: clamp(4rem, 8vw, 6.5rem); }
+.standpics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.standpics img { width: 100%; height: auto; }
 .tabs { margin-bottom: 1rem; }
 .facts { list-style: none; margin: 1.6rem 0 0; padding: 0; }
 .facts li { padding: .72rem 0; border-top: 1px solid var(--rule); }
@@ -390,6 +393,17 @@ footer p { margin: 0; }
       <div class="tablet shot" id="shotframe"><div class="screen"><img id="shot" src="img/frame-settings.webp" alt="The frame's Settings screen" width="1376" height="1032" loading="lazy"></div></div>
     </div>
   </div>
+  <div class="wrap split standrow" id="stand">
+    <div>
+      <h2>A free stand for it</h2>
+      <p>If you have a 3D printer, or know someone who does, print a stand for the tablet. It is one piece, needs no supports, and holds a tablet up to 15 mm thick, standing tall or lying wide.</p>
+      <p><a href="stand.html">Get the free stand</a></p>
+    </div>
+    <div class="standpics">
+      <img src="img/stand-front.webp" alt="The stand from the front: a sloping back with a lip at its foot" width="1100" height="850" loading="lazy">
+      <img src="img/stand-back.webp" alt="The stand from behind, with the Family Frame picture mark sunk into it" width="1100" height="850" loading="lazy">
+    </div>
+  </div>
 </section>
 
 <section class="band peopleband" id="people" aria-labelledby="people-h">
@@ -519,6 +533,7 @@ footer p { margin: 0; }
   <div class="wrap">
     <nav aria-label="More">
       <a href="support.html">Help</a>
+      <a href="stand.html">Free stand to print</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="terms.html">Terms of use</a>
       <a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>
