@@ -181,6 +181,21 @@ table.roles { width: 100%; border-collapse: collapse; margin-top: 1.75rem; font-
 .people-pic { display: flex; justify-content: center; background: var(--mount); border-radius: .6rem; padding: 2.25rem 1.5rem 0; height: 30rem; overflow: hidden; }
 .people-pic .phone { width: min(100%, 17rem); }
 
+/* ---------- what is new ---------- */
+.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: 2.8rem; }
+.news > div { padding: 1.6rem 0; border-top: 1px solid var(--rule); }
+.news h3 { font-family: var(--display); font-weight: 420; font-size: 1.6rem; letter-spacing: -0.015em; margin-bottom: .6rem; }
+.news p:last-child { margin-bottom: 0; }
+@media (max-width: 44rem) { .news { grid-template-columns: 1fr; } }
+.tvrow { margin-top: 2.8rem; align-items: center; }
+.tvrow h3 { font-family: var(--display); font-weight: 420; font-size: 1.85rem; letter-spacing: -0.015em; margin-bottom: .7rem; }
+.tvrow .tag { display: inline-block; font-size: .95rem; font-weight: 700; color: var(--walnut); border: 1.5px solid var(--walnut); border-radius: .35rem; padding: .05rem .6rem; margin-bottom: .9rem; }
+/* a television, as the frame */
+.tv { background: #0D1011; padding: 1.4%; border-radius: .5rem; box-shadow: 0 0 0 1px #2a3032 inset, 0 1.6rem 2.4rem -1.2rem rgba(0, 0, 0, .45); }
+.tv .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: .15rem; }
+.tv .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tvfoot { width: 34%; height: .55rem; margin: 0 auto; background: #0D1011; border-radius: 0 0 .5rem .5rem; }
+
 /* ---------- back on the wall: privacy ---------- */
 .dark { background: var(--wall); color: var(--on-wall); }
 .dark .soft { color: var(--on-wall-soft); }
@@ -231,6 +246,7 @@ footer p { margin: 0; }
       <a class="wide" href="#how">How it works</a>
       <a class="wide" href="#reach">At home and away</a>
       <a class="wide" href="#people">Who can send</a>
+      <a class="wide" href="#new">New</a>
       <a class="wide" href="#privacy">Privacy</a>
       <a href="support.html">Help</a>
       <a class="get" href="#get">Get it</a>
@@ -362,6 +378,7 @@ footer p { margin: 0; }
         <li>Seven kinds of lettering and four sizes for the words and the clock</li>
         <li>The clock in the time zone you choose</li>
         <li>Swipe to see the next picture now, or the one that just went by</li>
+        <li>"Recently removed": 30 days to put back a picture that was taken off</li>
         <li>An old iPad or Android tablet is enough</li>
       </ul>
     </div>
@@ -399,6 +416,30 @@ footer p { margin: 0; }
   </div>
 </section>
 
+<section class="band" id="new" aria-labelledby="new-h">
+  <div class="wrap">
+    <h2 id="new-h">New in Family Frame</h2>
+    <p class="measure soft">What versions 1.0.4 and 1.0.5 brought, in December 2026.</p>
+<!--tv-->
+    <div class="split tvrow">
+      <div><div class="tv"><div class="screen"><img src="img/tv-frame.webp" alt="A television showing a photo of a lake behind reeds in a wooden frame, with the words The lake in June and the time" width="1280" height="720" loading="lazy"></div></div><div class="tvfoot"></div></div>
+      <div>
+        <span class="tag">New in 1.0.5</span>
+        <h3>A television can be the frame</h3>
+        <p>On a television with Android TV or Google TV, Family Frame opens straight as the frame. A TV is only ever the frame: the pictures still come from the family's phones. The remote does what a finger does on a tablet: OK opens the menu, left and right change the picture.</p>
+        <p class="soft">This is brand new. So far it has run on Google's Android TV 13 test device on a computer, not on a real television set. If yours misbehaves, <a href="support.html">tell us</a>.</p>
+      </div>
+    </div>
+<!--/tv-->
+    <div class="news">
+      <div><h3>A frame does not lose pictures</h3><p>Whatever is taken off a frame, by anyone, stays on that frame for 30 days. "Recently removed" in the frame's menu puts it back. And if a frame ever cannot read its list of pictures, it stops and says so on its screen. Nothing is removed, and the frame offers to put the pictures back.</p></div>
+      <div><h3>The full-size picture, saved to your phone</h3><p>With each picture the phone now sends the full-size one too, without the place it was taken or the phone's model. A frame owner opens any picture in their app and chooses "Save to phone"; a member can save their own. Away from the frame's Wi&#8209;Fi that needs remote updates and takes a few minutes. The frame keeps full-size pictures while it has room.</p></div>
+      <div><h3>A code works from anywhere</h3><p>Someone you invite no longer has to be in the house to use their code: it can be typed in from anywhere, with no subscription. Sending pictures from somewhere else still needs remote updates.</p></div>
+      <div><h3>No doubles, and no limit of 100</h3><p>When the very same picture arrives twice, the frame takes the later copy off by itself. And when the phone's picture chooser stops at 100, "Choose from files" sends as many as you like.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="privacy" aria-labelledby="priv-h">
   <div class="wrap">
     <h2 id="priv-h">Your pictures stay in the family</h2>
@@ -429,7 +470,7 @@ footer p { margin: 0; }
       </div>
       <div class="store">
         <h3>Android phones and tablets</h3>
-        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer.</p>
+        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer.<!--tv--> New: a television with Android TV or Google TV can be the frame too.<!--/tv--></p>
         <span class="soon">Coming soon</span>
       </div>
     </div>
@@ -441,7 +482,7 @@ footer p { margin: 0; }
     <h2 id="q-h">Questions people ask</h2>
     <details>
       <summary>Does the phone have to be in the same house?</summary>
-      <p>Without anything extra, yes: the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. Sending from anywhere is the optional extra, remote updates: a subscription bought in the app at US$0.99 a month or US$9.99 a year in the United States. One subscription covers all of a family's frames, up to ten, and the people who send need none of their own. Pictures sent that way are locked on the phone so that only the frame can open them.</p>
+      <p>To send pictures, without anything extra, yes: the phone and the frame need to be on the same Wi-Fi, so pictures go across when you visit. (A code can be entered from anywhere; it is the sending that needs the Wi-Fi.) Sending from anywhere is the optional extra, remote updates: a subscription bought in the app at US$0.99 a month or US$9.99 a year in the United States. One subscription covers all of a family's frames, up to ten, and the people who send need none of their own. Pictures sent that way are locked on the phone so that only the frame can open them.</p>
     </details>
     <details>
       <summary>Can I send videos?</summary>
@@ -469,8 +510,18 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary>If a picture is taken off the frame, what happens on the phones?</summary>
-      <p>It goes from the phone app of the person who sent it too, the next time that phone sees the frame. The photo or video in your own camera roll is never touched.</p>
+      <p>It goes from the phone app of the person who sent it too, the next time that phone sees the frame. The photo or video in your own camera roll is never touched. The frame itself keeps what was taken off for 30 days: "Recently removed" in its menu puts it back. After 30 days it is deleted from the frame.</p>
     </details>
+    <details>
+      <summary>Can I get a picture from the frame back onto my phone?</summary>
+      <p>Yes. Open the picture in your app and choose "Save to phone": a frame owner any picture on the frame, a member the ones they sent. You get the full-size picture if the frame has it (pictures sent since version 1.0.4, while the frame had room), otherwise the picture as the frame shows it. Away from the frame's Wi-Fi this needs remote updates and takes a few minutes.</p>
+    </details>
+<!--tv-->
+    <details>
+      <summary>Can a television be the frame?</summary>
+      <p>Yes, since version 1.0.5: a television with Android TV or Google TV. Install Family Frame from Google Play on the TV and it opens as the frame. The remote's OK opens the menu, left and right change the picture, and pictures are sent from a phone as to any frame. It is new and has so far run only on Google's Android TV test device on a computer, not on a real television set.</p>
+    </details>
+<!--/tv-->
     <details>
       <summary>Can one phone send to more than one frame?</summary>
       <p>Yes: grandma's, your parents', your own. Each frame gives you its own code, and you can be an owner of one and a member of another.</p>
