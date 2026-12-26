@@ -6,11 +6,11 @@
 <title>Family Frame: a spare tablet or a television becomes the family's picture frame</title>
 <meta name="description" content="Family Frame turns a spare tablet or a television into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.">
 <meta property="og:title" content="Family Frame: a spare tablet or a television becomes the family's picture frame">
-<meta property="og:description" content="Stand a tablet on the shelf, or use the television, and the family sends photos and short videos to it from their own phones. No accounts, no ads. iPhone, iPad and Android in any mix.">
+<meta property="og:description" content="Stand a tablet on the shelf, or use the television, and the family sends photos and short videos to it from their own phones. No accounts, no ads. iPhone, iPad, Apple TV and Android in any mix.">
 <meta property="og:image" content="https://sirloin0.github.io/family-frame-app/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sirloin0.github.io/family-frame-app/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Family Frame", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android, Android TV", "description": "Family Frame turns a spare tablet or a television into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.", "url": "https://sirloin0.github.io/family-frame-app/", "image": "https://sirloin0.github.io/family-frame-app/img/og.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Family Frame", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, iPadOS, tvOS, Android, Android TV", "description": "Family Frame turns a spare tablet or a television into a picture frame the whole family sends photos and short videos to from their own phones. No accounts, no ads.", "url": "https://sirloin0.github.io/family-frame-app/", "image": "https://sirloin0.github.io/family-frame-app/img/og.jpg"}</script>
 <link rel="icon" href="img/icon-96.png">
 <link rel="preload" href="atkinson.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
@@ -212,11 +212,14 @@ table.roles { width: 100%; border-collapse: collapse; margin-top: 1.75rem; font-
 .plate dd strong { display: block; }
 .plate dd span { color: var(--ink-soft); }
 @media (max-width: 40rem) { .plate div { grid-template-columns: 1fr; } }
-.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; max-width: 50rem; }
+.film { margin: 2.5rem 0 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .6rem; background: var(--wall-deep); }
+.film figcaption { margin-top: .6rem; font-size: 1rem; color: var(--ink-soft); }
+.stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
 .store { border: 1px solid var(--rule); border-radius: .6rem; padding: 1.5rem clamp(1.25rem, 3vw, 2.2rem); }
 .store p { margin: 0; }
 .soon { display: inline-block; margin-top: 1rem; font-weight: 700; color: var(--walnut); border: 1.5px solid var(--walnut); border-radius: .35rem; padding: .2rem .8rem; }
-@media (max-width: 44rem) { .stores { grid-template-columns: 1fr; } }
+@media (max-width: 58rem) { .stores { grid-template-columns: 1fr; } }
 
 /* ---------- questions ---------- */
 .questions { padding-top: 0; }
@@ -308,6 +311,12 @@ footer p { margin: 0; }
   <div class="wrap">
     <h2 id="how-h">One app, on the frame and on the phones</h2>
     <p class="measure soft">Family Frame is a single app. On a tablet or a television it is the frame; on a phone it sends the pictures. A tablet is asked once which of the two it is, a television is always the frame, and setting up takes about as long as making tea.</p>
+    <figure class="film">
+      <video controls playsinline preload="none" poster="img/film.jpg" width="1920" height="1080" aria-label="Family Frame in 27 seconds: a photo is sent from a phone and appears on a tablet on grandma's table">
+        <source src="img/family-frame.mp4" type="video/mp4">
+      </video>
+      <figcaption>27 seconds, with music. The words are on the screen.</figcaption>
+    </figure>
     <ol class="steps">
       <li>
         <div class="pic whole"><div class="tablet shot"><div class="screen"><img src="img/frame-welcome.webp" alt="The frame's first screen: a code, a square code and three short steps" width="1376" height="1032" loading="lazy"></div></div></div>
@@ -383,7 +392,7 @@ footer p { margin: 0; }
         <li>The clock in the time zone you choose</li>
         <li>Swipe, or press left and right on the remote, for the next picture now or the one that just went by</li>
         <li>The same picture sent twice shows once: the frame takes the copy off</li>
-        <li>An old iPad or Android tablet is enough, and so is a television with Android TV or Google TV</li>
+        <li>An old iPad or Android tablet is enough, and so is an Apple TV, or a television with Android TV or Google TV</li>
       </ul>
     </div>
     <div>
@@ -453,20 +462,25 @@ footer p { margin: 0; }
 <section class="band" id="get" aria-labelledby="get-h">
   <div class="wrap">
     <h2 id="get-h">Pay once. Keep it.</h2>
-    <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhones, iPads, Android phones and tablets and a television work together in any mix.</p>
+    <p class="measure">Family Frame is bought once, like a frame from a shop. Sending on the frame's own Wi-Fi needs no service and no subscription, ever. iPhones, iPads, Apple TV, Android phones and tablets, and televisions with Android TV or Google TV work together in any mix.</p>
     <dl class="plate">
       <div><dt>The app</dt><dd><strong>One purchase</strong><span>The frame, sending on its own Wi-Fi, every setting, as many people as you let in. Nothing to renew.</span></dd></div>
       <div><dt>Remote updates</dt><dd><strong>US$0.99 a month or US$9.99 a year, if you want it</strong><span>Sending from anywhere. Bought inside the app; one subscription covers up to ten of your family's frames. Prices differ by country and the app shows yours before you buy.</span></dd></div>
     </dl>
     <div class="stores">
       <div class="store">
-        <h3>iPhone and iPad</h3>
-        <p class="soft">On the App Store as "Familyhome Photo Frame". iOS and iPadOS 15 or later, so an iPad Air 2 or iPad mini 4 can be the frame. Apple TV as the frame is to follow.</p>
+        <h3>iPhone, iPad and Apple TV</h3>
+        <p class="soft">For the App Store, under the name "Familyhome Photo Frame". iOS and iPadOS 15 or later, so an iPad Air 2 or iPad mini 4 can be the frame. An Apple TV with tvOS 17 or later can be the frame too.</p>
         <span class="soon">Coming soon</span>
       </div>
       <div class="store">
         <h3>Android phones, tablets and televisions</h3>
-        <p class="soft">On Google Play. Android 5.0 or later, which takes in most tablets left in a drawer. A television with Android TV or Google TV can be the frame.</p>
+        <p class="soft">For Google Play. Android 5.0 or later, which takes in most tablets left in a drawer. A television with Android TV or Google TV can be the frame.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="store">
+        <h3>Amazon Fire tablets</h3>
+        <p class="soft">For the Amazon Appstore. A Fire tablet can be the frame or send the pictures. Fire TV is not supported yet.</p>
         <span class="soon">Coming soon</span>
       </div>
     </div>
@@ -498,11 +512,12 @@ footer p { margin: 0; }
     </details>
     <details>
       <summary>What can be the frame?</summary>
-      <p>Almost any tablet: an iPad on iPadOS 15 or later, or an Android tablet on Android 5.0 or later. It needs Wi-Fi, a charger and something to lean on. Or a television with Android TV or Google TV, on your home network.</p>
+      <p>Almost any tablet: an iPad on iPadOS 15 or later, or an Android tablet on Android 5.0 or later. It needs Wi-Fi, a charger and something to lean on. Or an Apple TV, or a television with Android TV or Google TV, on your home network.</p>
     </details>
     <details>
       <summary>Can my TV be the frame?</summary>
-      <p>If it runs Android TV or Google TV, yes. Install Family Frame from Google Play on the television and it opens as the frame. A television is only ever the frame: pictures are sent to it from phones, like to any frame. The remote does what a finger does on a tablet: OK opens the menu, left and right change the picture, and during a video down pauses it and up gives it its sound.</p>
+      <p>Yes, if it has an Apple TV (tvOS 17 or later) connected, or if the television or the box on it runs Android TV or Google TV. Family Frame is coming to the App Store and Google Play. Install it there on the Apple TV or the television, and it opens as the frame. Fire TV is not supported yet, and there is no app for the systems Samsung, LG and Roku televisions run by themselves.</p>
+      <p>A television is only ever the frame: pictures are sent to it from phones, like to any frame. The remote does what a finger does on a tablet: OK opens the menu, left and right change the picture, and during a video down pauses it and up gives it its sound. An Apple TV may clear the pictures when it runs short of room; the <a href="support.html#appletv">help page</a> says what happens then.</p>
     </details>
     <details>
       <summary>How do I keep the tablet on its pictures?</summary>
@@ -541,7 +556,7 @@ footer p { margin: 0; }
       <a href="terms.html">Terms of use</a>
       <a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>
     </nav>
-    <p>Photos shown are from Unsplash; the pictures of the stand were made on a computer. The people named are made up.</p>
+    <p>Photos shown are from Unsplash; the pictures of the stand, and the rooms and the tablet in the video, were made on a computer. The people named are made up.</p>
   </div>
 </footer>
 
