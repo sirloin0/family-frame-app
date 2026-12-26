@@ -64,7 +64,9 @@ p { margin: 0 0 1rem; }
 .bar nav a { text-decoration: none; padding: .4rem 0; }
 .bar nav a:hover { color: var(--on-wall); }
 .bar nav a.get { color: var(--brass); }
-@media (max-width: 44rem) { .bar nav a.wide { display: none; } }
+.bar a { white-space: nowrap; }
+@media (max-width: 62rem) { .bar nav a.wide { display: none; } }
+@media (max-width: 30rem) { .bar { flex-wrap: wrap; row-gap: .2rem; } }
 
 .button { display: inline-block; background: var(--brass); color: var(--wall-deep); font-weight: 700; text-decoration: none; padding: .95rem 1.7rem; border-radius: .45rem; }
 .button:hover { background: #D8BA7E; }
@@ -242,6 +244,7 @@ footer p { margin: 0; }
       <a class="wide" href="#reach">At home and away</a>
       <a class="wide" href="#people">Who can send</a>
       <a class="wide" href="#privacy">Privacy</a>
+      <a href="stand.html">Free stand</a>
       <a href="support.html">Help</a>
       <a class="get" href="#get">Get it</a>
     </nav>
@@ -397,11 +400,11 @@ footer p { margin: 0; }
     <div>
       <h2>A free stand for it</h2>
       <p>If you have a 3D printer, or know someone who does, print a stand for the tablet. It is one piece, needs no supports, and holds a tablet up to 15 mm thick, standing tall or lying wide.</p>
-      <p><a href="stand.html">Get the free stand</a></p>
+      <p class="actions"><a class="button" href="stand.html">Get the free stand</a></p>
     </div>
     <div class="standpics">
-      <img src="img/stand-photo-front.webp" alt="A tablet showing a photo of the sea on the terracotta stand" width="1152" height="896" loading="lazy">
-      <img src="img/stand-photo-back.webp" alt="The stand from behind, with the Family Frame picture mark sunk into it" width="1152" height="896" loading="lazy">
+      <a href="stand.html"><img src="img/stand-photo-front.webp" alt="A tablet showing a photo of the sea on the terracotta stand" width="1152" height="896" loading="lazy"></a>
+      <a href="stand.html"><img src="img/stand-photo-back.webp" alt="The stand from behind, with the Family Frame picture mark sunk into it" width="1152" height="896" loading="lazy"></a>
     </div>
   </div>
 </section>
